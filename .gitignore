@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+weights/
+outputs/
+data/
+third_party/
+*.pt
+.DS_Store
+*.mp4
+*.mov
+*.onnx
+.env

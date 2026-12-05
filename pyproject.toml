@@ -1,0 +1,18 @@
+[project]
+name = "tennis-highlight"
+version = "0.1.0"
+description = "Tennis ball highlight & speed estimation"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "catboost>=1.2.10",
+    "gdown>=6.5.2",
+    "numpy>=2.5.5",
+    "opencv-python>=5.1.0.95",
+    "pandas>=3.1.1",
+    "pillow>=13.0.0",
+    "scipy>=1.18.1",
+    "torch>=2.15.0",
+    "tqdm>=4.70.1",
+    "ultralytics>=8.4.220",
+]
