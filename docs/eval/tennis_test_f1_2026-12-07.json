@@ -1,0 +1,67 @@
+{
+  "dataset": "TrackNet tennis test split (game8-10), 30 clips, 5675 frames, 5472 visible",
+  "scoring": "WASB Table 2 protocol; tau in px at 1280x720",
+  "device": "M1 Pro MPS",
+  "models": {
+    "wasb": {
+      "fps": 55.0,
+      "missing_frames": 35,
+      "tau4": {
+        "tau": 4,
+        "tp": 4835,
+        "fp1": 226,
+        "fp2": 12,
+        "fn": 411,
+        "tn": 191,
+        "precision": 95.3,
+        "recall": 92.2,
+        "f1": 93.7,
+        "accuracy": 88.6
+      },
+      "tau10": {
+        "tau": 10,
+        "tp": 5019,
+        "fp1": 42,
+        "fp2": 12,
+        "fn": 411,
+        "tn": 191,
+        "precision": 98.9,
+        "recall": 92.4,
+        "f1": 95.6,
+        "accuracy": 91.8
+      }
+    },
+    "tracknetv2": {
+      "fps": 38.4,
+      "missing_frames": 35,
+      "tau4": {
+        "tau": 4,
+        "tp": 4400,
+        "fp1": 268,
+        "fp2": 9,
+        "fn": 804,
+        "tn": 194,
+        "precision": 94.1,
+        "recall": 84.6,
+        "f1": 89.1,
+        "accuracy": 81.0
+      },
+      "tau10": {
+        "tau": 10,
+        "tp": 4583,
+        "fp1": 85,
+        "fp2": 9,
+        "fn": 804,
+        "tn": 194,
+        "precision": 98.0,
+        "recall": 85.1,
+        "f1": 91.1,
+        "accuracy": 84.2
+      }
+    }
+  },
+  "paper_f1_tau4": {
+    "wasb": 94.0,
+    "tracknetv2": 89.4
+  }
+}
