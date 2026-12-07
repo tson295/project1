@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline tennis highlight</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  everyday learning explainer: calm, plain Vietnamese, every picture says what it shows
+   IDEA   a broadcast tennis frame taken apart: what you see on screen, and which part of the system made it
+   PICTURE the output frame (1280x720) drawn large, each overlay lettered A–F back to the model or rule that made it
+   COLOUR hard-court blue field, white court lines, optic-yellow ball (#dcff3c = the real trail colour) marks AI parts
+   TYPE   Barlow Condensed (scoreboard lettering) for titles + Be Vietnam Pro for Vietnamese text
+   LAYOUT blue band: title across top, frame full width, lettered legend beneath; then a route of 9 numbered steps */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1322);--ink:light-dark(#0f1c2e,#e6edf7);--mute:light-dark(#4b5b70,#9fb0c6);--line:light-dark(#d9e1ec,#22324a);--soft:light-dark(#f2f6fb,#101d31);--court:#1f4f93;--court2:#173f78;--ball:#dcff3c;--accent:#ffc828;--bad:light-dark(#c8282e,#ff6b6b);--ok:light-dark(#1f4f93,#7fb0ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:10px}
+h3{font-size:26px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:inherit}
+code{font-size:.9em;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--court);color:#fff}
+.hero p{color:#dfe8f6}
+.lede{font-size:18px;max-width:62ch;margin-top:12px}
+.frame{margin:26px 0 0;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px #ffffff30;background:#0c1d36}
+.frame svg{display:block;width:100%;height:auto}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px 26px;margin:22px 0 0;padding:0;list-style:none}
+.legend li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;color:#e6eefb;font-size:15px;line-height:1.45}
+.legend b{color:#fff}
+.let{width:30px;height:30px;border-radius:50%;background:#0b1830;border:2px solid #fff;color:#fff;display:grid;place-items:center;font:700 16px "Barlow Condensed",sans-serif}
+.chip{display:inline-block;font:600 12.5px/1 "Be Vietnam Pro",sans-serif;padding:4px 8px;border-radius:99px;vertical-align:2px;white-space:nowrap;margin-left:4px}
+.ai{background:var(--ball);color:#132000}
+.rule{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.key{margin-top:18px;font-size:15px;color:#dfe8f6}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.nav a{flex:none;text-decoration:none;font-size:14px;padding:8px 12px;border-radius:99px;background:var(--soft)}
+.nav a:hover{background:var(--line)}
+.flow{display:grid;gap:14px;margin-top:20px}
+.lane{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:10px}
+.lane>span{font:700 20px "Barlow Condensed",sans-serif}
+.lane small{display:block;font:400 13px "Be Vietnam Pro",sans-serif;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:8px 6px;align-items:center}
+.box{padding:7px 11px;border-radius:7px;font-size:14.5px;line-height:1.3}
+.box.m{background:var(--ball);color:#132000;font-weight:600}
+.box.r{box-shadow:inset 0 0 0 1.5px var(--ink);font-weight:600}
+.box.d{font-style:italic;color:var(--mute);padding-inline:4px}
+.arr{color:var(--mute)}
+.route{position:relative;margin-top:26px}
+.route::before{content:"";position:absolute;left:21px;top:10px;bottom:10px;width:4px;border-radius:2px;background:var(--court)}
+.step{position:relative;padding:0 0 46px 66px}
+.num{position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50%;background:var(--court);color:#fff;display:grid;place-items:center;font:700 24px "Barlow Condensed",sans-serif;box-shadow:0 0 0 5px var(--bg)}
+.num.m{background:var(--ball);color:#132000}
+.step h3{padding-top:8px;margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+.fig{margin:0;background:var(--soft);border-radius:10px;padding:14px}
+.fig svg{display:block;width:100%;height:auto}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px;line-height:1.45}
+.io{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:10px 0 14px;font-size:15px}
+.io dt{font-weight:700}
+.io dd{margin:0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13.5px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.plain{background:var(--soft);border-left:4px solid var(--ball);padding:10px 14px;border-radius:0 8px 8px 0;margin:0 0 14px}
+.plain .lb{display:block;font-size:13.5px;color:var(--mute);font-weight:600}
+.demo{margin-top:18px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.demo svg{display:block;width:100%;height:auto;background:#08111f}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;border-bottom:1px solid var(--line)}
+button{font:600 15px "Be Vietnam Pro",sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button[aria-pressed=true]{background:var(--court);border-color:var(--court);color:#fff}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.spacer{flex:1}
+.say{padding:14px 16px;font-size:15.5px;min-height:96px}
+.say b{color:var(--court)}
+:root[data-theme=dark] .say b{color:#9cc2ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .say b{color:#9cc2ff}}
+.bars{display:grid;gap:12px;margin-top:14px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 52px;gap:4px 12px;align-items:center;font-size:14.5px}
+.bar .t{grid-row:span 2;font-weight:600}
+.track{height:14px;background:var(--soft);border-radius:3px;overflow:hidden}
+.fill{height:100%;border-radius:3px}
+.v{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 8px}
+.sp{font:700 17px "Barlow Condensed",sans-serif;padding:6px 10px;border-radius:6px;min-width:52px;text-align:center;white-space:nowrap}
+.sp.ok{background:var(--ok);color:#fff}
+.sp.nh{box-shadow:inset 0 0 0 2px var(--accent);color:var(--ink)}
+.sp.bad{box-shadow:inset 0 0 0 2px var(--bad);color:var(--bad);text-decoration:line-through}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px}
+.reco{background:var(--court);color:#fff;border-radius:10px;padding:20px 22px;margin-top:22px}
+.reco h3{color:var(--ball);margin-bottom:10px}
+.reco li{margin-bottom:8px}
+.src li{margin-bottom:6px;font-size:14.5px}
+.foot{font-size:13.5px;color:var(--mute)}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}.lane{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.step{padding-left:56px}.num{width:40px;height:40px;font-size:21px}.route::before{display:none}.step .grid2,.step .demo{margin-left:-56px}.step .grid2{margin-top:6px}.bar{grid-template-columns:96px minmax(0,1fr) 46px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);font-weight:600;color:var(--mute);text-align:left}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <h1>Hệ thống đang làm gì với một video tennis</h1>
+    <p class="lede">Đưa vào một video phát sóng, hệ thống trả ra video có vệt sáng bám theo bóng và số km/h của từng cú đánh. Bên dưới là một khung hình đầu ra. Mỗi thứ trên khung hình được đánh chữ A–F, kèm tên bộ phận đã tạo ra nó.</p>
+    <figure class="frame" style="margin-inline:0">
+      <svg id="hero" viewBox="0 0 1280 720" role="img" aria-label="Khung hình đầu ra 1280×720: vệt sáng bám bóng, elip điểm nảy, box tốc độ 135 km/h, sơ đồ sân, cùng 14 điểm sân và khung người đánh mà hệ thống dùng bên trong."></svg>
+    </figure>
+    <ul class="legend">
+      <li><span class="let">A</span><div><b>Vệt sáng và vòng quanh bóng.</b> TrackNet v1 tìm bóng<span class="chip ai">AI</span>, rồi luật chọn đốm và làm sạch quỹ đạo<span class="chip rule">Luật</span> (bước 2, 3, 5, 9)</div></li>
+      <li><span class="let">B</span><div><b>14 điểm trên vạch sân</b> (nét đứt: chỉ dùng bên trong, video thật không vẽ). Court net tìm điểm<span class="chip ai">AI</span>, homography đổi pixel ra mét<span class="chip rule">Luật</span> (bước 4)</div></li>
+      <li><span class="let">C</span><div><b>Elip chỗ bóng nảy.</b> CatBoost đoán frame nào bóng chạm đất<span class="chip ai">AI</span> (bước 6)</div></li>
+      <li><span class="let">D</span><div><b>Khung người đánh</b> (nét đứt: chỉ dùng bên trong). YOLO11n tìm người, lấy chân làm điểm xuất phát của cú đánh<span class="chip ai">AI</span> (bước 7)</div></li>
+      <li><span class="let">E</span><div><b>Box và bảng km/h.</b> Quãng đường chia thời gian, rồi hiệu chỉnh lực cản không khí<span class="chip rule">Luật</span> (bước 8)</div></li>
+      <li><span class="let">F</span><div><b>Sơ đồ sân nhìn từ trên.</b> Dùng lại homography ở bước 4 để đặt cú đánh và điểm nảy lên sân chuẩn<span class="chip rule">Luật</span></div></li>
+    </ul>
+    <p class="key"><span class="chip ai" style="margin:0">AI</span> là model người khác đã train sẵn, mình chỉ tải weights về dùng. <span class="chip rule" style="margin:0;color:#fff">Luật</span> là code mình tự viết với những con số mình tự chọn, sửa được ngay mà không phải train lại.</p>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Mục lục">
+  <a href="#luong">Đường đi dữ liệu</a><a href="#buoc">9 bước</a><a href="#ketqua">Kết quả hiện tại</a><a href="#nangcap">Nâng cấp tìm bóng</a><a href="#nguon">Nguồn</a>
+</nav>
+
+<section class="band" id="luong">
+  <div class="wrap">
+    <h2>Hai luồng chạy song song, gặp nhau ở bước tính tốc độ</h2>
+    <p>Luồng bóng chạy trên <b>mọi frame</b>. Luồng sân chỉ chạy <b>mỗi 30 frame</b> (khoảng 1 giây), vì camera phát sóng gần như đứng yên. Khi biết bóng ở đâu và sân ở đâu, hệ thống mới tính được bóng đã bay bao nhiêu mét.</p>
+    <div class="flow">
+      <div class="lane"><span>Luồng bóng<small>mọi frame</small></span>
+        <div class="row"><span class="box d">video 1280×720</span><span class="arr">→</span><span class="box d">3 frame liền nhau</span><span class="arr">→</span><span class="box m">TrackNet v1</span><span class="arr">→</span><span class="box d">heatmap</span><span class="arr">→</span><span class="box r">Chọn đốm</span><span class="arr">→</span><span class="box d">toạ độ (x, y)</span><span class="arr">→</span><span class="box r">Làm sạch</span></div></div>
+      <div class="lane"><span>Luồng sân<small>mỗi 30 frame</small></span>
+        <div class="row"><span class="box d">1 frame</span><span class="arr">→</span><span class="box m">Court net</span><span class="arr">→</span><span class="box d">14 điểm</span><span class="arr">→</span><span class="box r">Homography</span><span class="arr">→</span><span class="box d">phép đổi pixel → mét</span></div></div>
+      <div class="lane"><span>Gộp lại<small>mỗi cú đánh</small></span>
+        <div class="row"><span class="box m">Điểm nảy (CatBoost)</span><span class="arr">+</span><span class="box r">Cú đánh</span><span class="arr">→</span><span class="box m">Chân người đánh (YOLO)</span><span class="arr">→</span><span class="box r">Tốc độ</span><span class="arr">→</span><span class="box r">Vẽ lên video</span></div></div>
+    </div>
+    <p class="foot" style="margin-top:12px">Khối vàng là model AI, khối viền là luật tự viết, chữ nghiêng là dữ liệu chuyển từ khối này sang khối kia.</p>
+  </div>
+</section>
+
+<section class="band" id="buoc" style="padding-top:0">
+  <div class="wrap">
+    <h2>Chín bước, từng bước một</h2>
+    <p>Số tròn vàng là bước dùng model AI, số tròn xanh là bước chỉ có luật. Mỗi bước ghi rõ: nhận gì, trả gì, và những con số mình có thể chỉnh.</p>
+    <div class="route">
+
+      <article class="step"><span class="num">1</span>
+        <h3>Đọc video và đưa về một cỡ chung<span class="chip rule">Luật</span></h3>
+        <div class="grid2">
+          <figure class="fig">
+            <svg viewBox="0 0 360 170" role="img" aria-label="Frame 1920×1080 được thu về 1280×720; frame đổi màu đột ngột bị coi là chuyển cảnh.">
+              <rect x="10" y="20" width="150" height="85" rx="4" fill="#24589e"/><path d="M50 95 L68 40 H102 L120 95 Z" fill="none" stroke="#fff" stroke-width="2"/>
+              <text x="85" y="125" text-anchor="middle" font-size="13" fill="currentColor">1920×1080</text>
+              <path d="M170 62 H195" stroke="currentColor" stroke-width="2"/><path d="M195 56 L205 62 L195 68 Z" fill="currentColor"/>
+              <rect x="215" y="35" width="100" height="56" rx="4" fill="#24589e"/><path d="M241 84 L253 47 H277 L289 84 Z" fill="none" stroke="#fff" stroke-width="2"/>
+              <text x="265" y="110" text-anchor="middle" font-size="13" fill="currentColor">1280×720</text>
+              <rect x="325" y="35" width="28" height="56" rx="3" fill="#8a4b2a"/>
+              <text x="339" y="110" text-anchor="middle" font-size="12" fill="currentColor">cắt</text>
+              <text x="10" y="158" font-size="12.5" fill="currentColor" opacity=".75">Frame đổi hẳn (replay, cận cảnh) = chuyển cảnh</text>
+            </svg>
+            <figcaption>Video gốc to hay nhỏ đều bị thu về 1280×720. Mọi bước sau đều tính toạ độ trên khung này.</figcaption>
+          </figure>
+          <div>
+            <div class="plain"><span class="lb">Nói đơn giản</span>Mọi video được đưa về cùng một cỡ ảnh. Khi hình đổi đột ngột, ví dụ chiếu lại chậm hay quay cận mặt, hệ thống coi là sang cảnh mới và xoá trí nhớ về bóng.</div>
+            <dl class="io"><dt>Nhận</dt><dd>File video, khuyên dùng 30 fps</dd><dt>Trả</dt><dd>Từng frame 1280×720, kèm danh sách chỗ chuyển cảnh</dd></dl>
+            <div class="scroll"><table><thead><tr><th>Con số</th><th class="n">Giá trị</th><th>Ý nghĩa</th></tr></thead><tbody>
+              <tr><td>Cỡ làm việc</td><td class="n">1280×720</td><td><code>WORK_W, WORK_H</code> trong <code>ball.py</code></td></tr>
+              <tr><td>Ngưỡng chuyển cảnh</td><td class="n">&lt; 0.6</td><td>Độ giống màu giữa 2 frame liên tiếp (1 là giống hệt)</td></tr>
+            </tbody></table></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="step"><span class="num m">2</span>
+        <h3>Tìm bóng: TrackNet v1<span class="chip ai">AI</span></h3>
+        <div class="grid2">
+          <figure class="fig">
+            <svg viewBox="0 0 360 180" role="img" aria-label="Ba frame liên tiếp đi vào TrackNet, ra một heatmap có đốm sáng ở chỗ bóng.">
+              <g fill="#24589e" stroke="#fff" stroke-width="1.5"><rect x="22" y="22" width="78" height="46" rx="3"/><rect x="14" y="30" width="78" height="46" rx="3"/><rect x="6" y="38" width="78" height="46" rx="3"/></g>
+              <circle cx="58" cy="55" r="3" fill="#dcff3c"/>
+              <text x="52" y="106" text-anchor="middle" font-size="12.5" fill="currentColor">3 frame liền nhau</text>
+              <path d="M108 60 H122" stroke="currentColor" stroke-width="2"/><path d="M122 55 L130 60 L122 65 Z" fill="currentColor"/>
+              <path d="M136 22 L176 44 V76 L136 98 Z" fill="#dcff3c"/><path d="M176 44 L216 22 V98 L176 76 Z" fill="#c4e62c"/>
+              <text x="176" y="118" text-anchor="middle" font-size="12.5" fill="currentColor">nén lại, rồi mở ra</text>
+              <path d="M222 60 H236" stroke="currentColor" stroke-width="2"/><path d="M236 55 L244 60 L236 65 Z" fill="currentColor"/>
+              <defs><radialGradient id="hb"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#dcff3c"/><stop offset="1" stop-color="#dcff3c" stop-opacity="0"/></radialGradient></defs>
+              <rect x="250" y="32" width="100" height="56" rx="3" fill="#08111f"/><circle cx="302" cy="55" r="11" fill="url(#hb)"/>
+              <text x="300" y="106" text-anchor="middle" font-size="12.5" fill="currentColor">heatmap</text>
+              <text x="6" y="150" font-size="12.5" fill="currentColor" opacity=".75">Vào: 640×360, 9 kênh màu (3 frame × RGB)</text>
+              <text x="6" y="170" font-size="12.5" fill="currentColor" opacity=".75">Ra: mỗi pixel 256 điểm số, lấy mức cao nhất</text>
+            </svg>
+            <figcaption>Model nhìn 3 frame cùng lúc nên thấy được thứ đang chuyển động. Ra một tấm ảnh xám: chỗ nào sáng là model tin có bóng.</figcaption>
+          </figure>
+          <div>
+            <div class="plain"><span class="lb">Nói đơn giản</span>Một quả bóng đứng riêng trong một ảnh rất khó nhận ra vì nó nhỏ và nhòe. Nhưng đặt 3 ảnh liên tiếp cạnh nhau thì thấy ngay chấm nào đang bay. TrackNet học được việc này từ hàng nghìn frame tennis đã có người đánh dấu sẵn vị trí bóng.</div>
+            <dl class="io"><dt>Nhận</dt><dd>3 frame liên tiếp, thu nhỏ về 640×360</dd><dt>Trả</dt><dd>Heatmap 640×360, mỗi pixel có độ sáng 0–255 (chưa phải toạ độ)</dd></dl>
+            <p>Đây là <b>phần AI duy nhất của luồng bóng</b>. Weights <code>ball_tracknet.pt</code> do yastrebksv train trên bộ dữ liệu tennis của bài báo TrackNet (2019). Lúc train, đáp án là một đốm tròn mờ quanh vị trí bóng, và model học đoán từng pixel thuộc mức sáng nào trong 256 mức. Vì vậy đầu ra có 256 điểm số cho mỗi pixel, và <code>argmax</code> chọn mức cao nhất.</p>
+            <p>TrackNet v1 không có đường tắt nối phần nén với phần mở (skip connection) như các bản sau, và mỗi lần chạy chỉ ra heatmap cho 1 frame.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="step"><span class="num">3</span>
+        <h3>Từ heatmap ra một toạ độ: chọn đốm<span class="chip rule">Luật</span></h3>
+        <div class="grid2">
+          <div>
+            <div class="plain"><span class="lb">Nói đơn giản</span>Heatmap thường có vài đốm sáng: một là bóng, số còn lại là giày trắng, vạch sân, logo. Bước này tự đặt luật để chọn ra <i>một</i> đốm, hoặc kết luận frame này không thấy bóng.</div>
+            <ol style="padding-left:20px;margin:0 0 12px">
+              <li>Pixel nào sáng hơn <b>127</b> thì giữ, còn lại bỏ. Ra ảnh đen trắng.</li>
+              <li>Gom các pixel trắng dính nhau thành đốm. Bỏ đốm nhỏ hơn <b>3 pixel</b>.</li>
+              <li>Lấy tâm mỗi đốm, nhân 2 để đổi từ 640×360 lên 1280×720.</li>
+              <li>Nếu frame trước có bóng: chọn đốm <b>gần nhất</b>, nhưng phải cách dưới <b>80 px</b>, không thì coi như mất bóng.</li>
+              <li>Nếu frame trước mất bóng: chọn đốm <b>to nhất</b>.</li>
+            </ol>
+          </div>
+          <div>
+            <p><b>Điểm yếu nằm ở luật 5.</b> Chỉ cần mất bóng một frame, hệ thống quên luôn bóng vừa ở đâu. Nếu lúc đó có một đốm nhiễu to hơn bóng, nó bám vào đốm nhiễu, và luật 4 lại giữ nó bám tiếp. Bấm qua 5 frame trong ví dụ bên dưới để xem chuyện này xảy ra. Sau đó bật chế độ "có dự đoán" để so sánh.</p>
+            <p class="foot">Code ở <code>tennis/ball.py</code>, hàm <code>_candidates</code> và <code>_choose</code>. Code gốc của yastrebksv cũng dùng ngưỡng 127 và 80 px, nhưng tìm tâm bằng <code>HoughCircles</code>.</p>
+          </div>
+        </div>
+        <div class="demo">
+          <div class="ctrl">
+            <div class="seg" id="frames" role="group" aria-label="Chọn frame"></div>
+            <span class="spacer"></span>
+            <div class="seg" role="group" aria-label="Chế độ chọn đốm">
+              <button id="mOld" aria-pressed="true">Luật hiện tại</button>
+              <button id="mNew" aria-pressed="false">Có dự đoán</button>
+            </div>
+          </div>
+          <svg id="demo" viewBox="0 0 1280 720" role="img" aria-label="Ví dụ chọn đốm qua 5 frame"></svg>
+          <div class="say" id="say" aria-live="polite"></div>
+        </div>
+        <p class="foot" style="margin-top:8px">Ví dụ dựng tay để minh hoạ luật, không phải số đo từ video thật. Phần chọn đốm chạy đúng logic trong code, chỉ có toạ độ các đốm là dựng tay.</p>
+      </article>
+
+      <article class="step"><span class="num m">4</span>
+        <h3>Tìm sân và đổi pixel ra mét<span class="chip ai">AI</span><span class="chip rule">Luật</span></h3>
+        <div class="grid2">
+          <figure class="fig">
+            <svg id="courtfig" viewBox="0 0 360 200" role="img" aria-label="14 điểm trên sân nhìn từ trên xuống, nối với 14 điểm tương ứng trên ảnh phát sóng."></svg>
+            <figcaption>Bên trái là sân chuẩn tính bằng mét. Bên phải là sân trong ảnh. Khớp 14 điểm hai bên là đổi được qua lại.</figcaption>
+          </figure>
+          <div>
+            <div class="plain"><span class="lb">Nói đơn giản</span>Sân tennis ở đâu cũng dài 23.77 m, rộng 10.97 m. Tìm được góc sân và các vạch trong ảnh là biết mỗi pixel trên mặt sân tương ứng chỗ nào ngoài đời. Phép quy đổi đó gọi là <b>homography</b>. Nó chỉ đúng cho điểm nằm <i>trên mặt đất</i> như chân người hay chỗ bóng nảy, không đúng cho bóng đang bay.</div>
+            <p><b>Court net</b> có <i>cùng kiến trúc TrackNet v1</i> với bước 2, chỉ khác weights (<code>court_kps.pt</code>): nhận 1 frame, trả 15 heatmap, dùng 14. Phần sau đó là luật:</p>
+            <div class="scroll"><table><thead><tr><th>Con số</th><th class="n">Giá trị</th><th>Ý nghĩa</th></tr></thead><tbody>
+              <tr><td>Ngưỡng heatmap</td><td class="n">170 / 255</td><td>Lấy tâm vùng sáng lớn nhất cho mỗi điểm</td></tr>
+              <tr><td>Tinh chỉnh</td><td class="n">khung 40 px</td><td>Tìm giao điểm 2 vạch trắng quanh điểm đoán (11/14 điểm)</td></tr>
+              <tr><td>Chọn homography</td><td class="n">bộ 4 điểm</td><td>Thử nhiều bộ 4 điểm, giữ bộ khớp tốt nhất với 10 điểm còn lại</td></tr>
+              <tr><td>Bỏ nếu lệch</td><td class="n">&gt; 15 px</td><td>Lệch trung bình lớn quá thì coi như không thấy sân</td></tr>
+              <tr><td>Tần suất</td><td class="n">30 frame</td><td><code>COURT_EVERY</code>, tìm lại sân khoảng mỗi giây</td></tr>
+            </tbody></table></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="step"><span class="num">5</span>
+        <h3>Làm sạch quỹ đạo<span class="chip rule">Luật</span></h3>
+        <div class="grid2">
+          <figure class="fig">
+            <svg viewBox="0 0 360 150" role="img" aria-label="Một điểm lệch khỏi đường bay bị xoá; một đoạn mất bóng ngắn được nối bằng điểm rỗng.">
+                            <path d="M20 120 Q 180 -10 340 110" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="10" stroke-linecap="round"/>
+              <g fill="currentColor">
+                <circle cx="20" cy="120" r="5"/><circle cx="45" cy="93" r="5"/><circle cx="72" cy="71" r="5"/><circle cx="98" cy="55" r="5"/>
+                <circle cx="152" cy="47" r="5"/><circle cx="234" cy="50" r="5"/><circle cx="261" cy="57" r="5"/><circle cx="288" cy="70" r="5"/><circle cx="314" cy="88" r="5"/><circle cx="340" cy="110" r="5"/>
+              </g>
+              <g fill="none" stroke="currentColor" stroke-width="2"><circle cx="180" cy="46" r="5"/><circle cx="207" cy="47" r="5"/></g>
+              <circle cx="126" cy="118" r="5" fill="#c8282e"/><path d="M118 110 L134 126 M134 110 L118 126" stroke="#c8282e" stroke-width="2.5"/>
+              <text x="140" y="140" font-size="12.5" fill="currentColor">điểm lệch &gt; 60 px: xoá</text>
+              <text x="160" y="25" font-size="12.5" fill="currentColor">mất 2 frame: nối thẳng</text>
+            </svg>
+            <figcaption>Chấm đặc là vị trí model tìm được. Chấm đỏ nhảy khỏi đường bay nên bị xoá. Chấm rỗng là vị trí được điền thêm.</figcaption>
+          </figure>
+          <div>
+            <div class="plain"><span class="lb">Nói đơn giản</span>Bóng bay theo đường cong trơn, không thể đột nhiên giật sang một bên rồi quay lại. Điểm nào làm vậy thì gần như chắc là model nhầm. Ngược lại, nếu bóng mất vài frame giữa hai chỗ đã thấy thì điền vào bằng đường thẳng nối hai đầu.</div>
+            <div class="scroll"><table><thead><tr><th>Con số</th><th class="n">Giá trị</th><th>Ý nghĩa</th></tr></thead><tbody>
+              <tr><td>Lệch tối đa</td><td class="n">60 px</td><td>Lệch xa trung điểm 2 hàng xóm hơn mức này thì xoá (<code>remove_outliers</code>)</td></tr>
+              <tr><td>Lấp tối đa</td><td class="n">6 frame</td><td>Đoạn mất dài hơn thì để trống (<code>interpolate_gaps</code>)</td></tr>
+            </tbody></table></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="step"><span class="num m">6</span>
+        <h3>Tìm điểm nảy và cú đánh<span class="chip ai">AI</span><span class="chip rule">Luật</span></h3>
+        <div class="grid2">
+          <figure class="fig">
+            <svg viewBox="0 0 360 170" role="img" aria-label="Toạ độ dọc của bóng theo thời gian: đỉnh và đáy lớn là cú đánh, chỗ gãy nhỏ là điểm nảy.">
+              <text x="6" y="14" font-size="12" fill="currentColor" opacity=".7">toạ độ dọc của bóng (y)</text>
+              <path d="M10 145 C 40 120, 80 52, 98 40 L 120 25 C 140 40, 180 110, 205 133 L 230 150 C 260 120, 310 52, 350 32" fill="none" stroke="currentColor" stroke-width="2.5"/>
+              <g fill="#ffc828" stroke="#0f1c2e" stroke-width="1"><circle cx="10" cy="145" r="6"/><circle cx="120" cy="25" r="6"/><circle cx="230" cy="150" r="6"/></g>
+              <g fill="#dcff3c" stroke="#0f1c2e" stroke-width="1"><circle cx="98" cy="40" r="6"/><circle cx="205" cy="133" r="6"/></g>
+              <text x="22" y="164" font-size="12.5" fill="currentColor">đánh</text><text x="130" y="34" font-size="12.5" fill="currentColor">đánh</text><text x="242" y="164" font-size="12.5" fill="currentColor">đánh</text>
+              <text x="88" y="45" text-anchor="end" font-size="12.5" fill="currentColor">nảy</text><text x="215" y="126" font-size="12.5" fill="currentColor">nảy</text>
+              <text x="355" y="166" text-anchor="end" font-size="12" fill="currentColor" opacity=".7">thời gian →</text>
+            </svg>
+            <figcaption>Trên ảnh, phía trên là cuối sân xa camera. Cả đỉnh lẫn đáy đều là cú đánh (chấm cam): người xa đánh ở đỉnh, người gần đánh ở đáy. Ngay trước mỗi cú đánh có một chỗ gãy nhẹ, đó là điểm nảy (chấm vàng).</figcaption>
+          </figure>
+          <div>
+            <div class="plain"><span class="lb">Nói đơn giản</span>Trong ảnh phát sóng, "bay ra xa camera" nghĩa là đi lên, "bay về gần" nghĩa là đi xuống. Bóng đang đi lên rồi quay đầu đi xuống là vừa có người đánh. Điểm nảy khó thấy hơn nhiều nên giao cho một model nhỏ.</div>
+            <p><b>Điểm nảy</b><span class="chip ai">AI</span>: model CatBoost (<code>bounce_catboost.cbm</code>) xem toạ độ bóng 2 frame trước và 2 frame sau, cho điểm "vừa chạm đất". Điểm trên <b>0.45</b> thì tính là nảy. CatBoost không phải mạng nơ-ron mà là một tập cây quyết định.</p>
+            <p><b>Cú đánh</b><span class="chip rule">Luật</span>: là đỉnh hoặc đáy của toạ độ y với biên độ ít nhất <b>25 px</b>, cách cú trước ít nhất <b>10 frame</b>, và không trùng điểm nảy trong khoảng <b>4 frame</b>.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="step"><span class="num m">7</span>
+        <h3>Tìm chân người đánh: YOLO11n<span class="chip ai">AI</span></h3>
+        <div class="grid2">
+          <figure class="fig">
+            <svg viewBox="0 0 360 170" role="img" aria-label="Khung người quanh tay vợt, chấm ở giữa cạnh dưới là chân, bóng ở sát khung.">
+              <path d="M10 150 L80 40 H280 L350 150 Z" fill="#24589e"/><path d="M10 150 L80 40 H280 L350 150" fill="none" stroke="#fff" stroke-width="2"/>
+              <rect x="160" y="52" width="50" height="96" fill="none" stroke="#ffc828" stroke-width="2.5" stroke-dasharray="6 4"/>
+              <circle cx="185" cy="70" r="9" fill="#f1d3b5"/><rect x="175" y="80" width="20" height="34" rx="5" fill="#fff"/><rect x="176" y="112" width="8" height="32" fill="#14335c"/><rect x="186" y="112" width="8" height="32" fill="#14335c"/>
+              <path d="M195 88 L222 70" stroke="#f1d3b5" stroke-width="5" stroke-linecap="round"/><ellipse cx="230" cy="62" rx="9" ry="12" fill="none" stroke="#0b1830" stroke-width="3"/>
+              <circle cx="244" cy="58" r="5" fill="#dcff3c"/>
+              <circle cx="185" cy="148" r="6" fill="#ffc828" stroke="#0b1830" stroke-width="1.5"/>
+              <text x="200" y="166" font-size="12.5" fill="currentColor">chân = điểm xuất phát</text>
+            </svg>
+            <figcaption>Lấy tâm cạnh dưới của khung người làm vị trí chân, vì chân nằm trên mặt đất nên homography đổi được ra mét.</figcaption>
+          </figure>
+          <div>
+            <div class="plain"><span class="lb">Nói đơn giản</span>Muốn biết cú đánh bay bao xa thì phải biết nó bắt đầu từ đâu trên sân. Bóng lúc đánh đang ở trên không, nên không đổi thẳng ra mét được. Hệ thống tìm người cầm vợt và dùng vị trí chân thay cho vị trí bóng.</div>
+            <p>YOLO11n là model nhận diện vật thể phổ thông, biết sẵn "người" là gì. Chỉ giữ người đứng trong sân hoặc cách sân tối đa <b>4 m</b>, ngưỡng tin cậy <b>0.3</b>, và chọn người gần bóng nhất, cách tối đa <b>150 px</b>.</p>
+            <p>Nếu không tìm được ai, hệ thống <b>chiếu vị trí bóng xuống đất</b> làm phương án dự phòng. Lúc đó bóng đang ở trên cao nên điểm chiếu rơi xa hơn chỗ người đứng, và tốc độ bị <b>tính cao lên</b> (xem phần kết quả).</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="step"><span class="num">8</span>
+        <h3>Tính tốc độ lúc rời vợt<span class="chip rule">Luật</span></h3>
+        <div class="grid2">
+          <figure class="fig">
+            <svg id="dragfig" viewBox="0 0 360 200" role="img" aria-label="Tốc độ bóng giảm dần theo quãng đường do lực cản: 135 km/h lúc rời vợt, 84 km/h lúc chạm đất, trung bình 105 km/h."></svg>
+            <figcaption>Bóng chậm dần vì không khí cản. Radar trên TV đo điểm đầu đường cong. Mình chỉ đo được trung bình, nên phải suy ngược về điểm đầu.</figcaption>
+          </figure>
+          <div>
+            <div class="plain"><span class="lb">Nói đơn giản</span>Đo quãng đường từ chân người đánh tới chỗ bóng nảy, chia cho thời gian bay, là ra tốc độ trung bình. Con số trên TV là tốc độ ngay lúc bóng rời vợt, lớn hơn trung bình. Một công thức vật lý về lực cản cho biết phải nhân thêm bao nhiêu.</div>
+            <p><b>Ví dụ cú số 3 ở video mẫu:</b></p>
+            <div class="scroll"><table><tbody>
+              <tr><td>Quãng đường (chân → điểm nảy)</td><td class="n">23.4 m</td></tr>
+              <tr><td>Thời gian (frame 94 → 118, 30 fps)</td><td class="n">0.80 s</td></tr>
+              <tr><td>Trung bình = 23.4 ÷ 0.80</td><td class="n">105.4 km/h</td></tr>
+              <tr><td>Hệ số cản (e<sup>kd</sup> − 1) ÷ kd, với k ≈ 0.020/m</td><td class="n">× 1.28</td></tr>
+              <tr><td><b>Lúc rời vợt (số hiển thị)</b></td><td class="n"><b>135 km/h</b></td></tr>
+            </tbody></table></div>
+            <p class="foot" style="margin-top:10px">Bỏ cú nếu bay dưới 3 m, hoặc nếu kết quả nằm ngoài 20–270 km/h. k tính từ khối lượng, cỡ bóng và hệ số cản 0.55 (<code>tennis/speed.py</code>).</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="step"><span class="num">9</span>
+        <h3>Vẽ lên video<span class="chip rule">Luật</span></h3>
+        <div class="grid2">
+          <figure class="fig">
+            <svg viewBox="0 0 360 170" role="img" aria-label="Vệt sáng dày dần từ 2 đến 12 pixel qua 14 frame, vòng sáng bán kính 16 và viền trắng bán kính 11 quanh bóng.">
+              <rect width="360" height="170" rx="6" fill="#173f78"/>
+              <defs><filter id="bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+              <g id="trail9"></g>
+              <circle cx="300" cy="62" r="32" fill="#ffe650" filter="url(#bl)" opacity=".85"/>
+              <circle cx="300" cy="62" r="22" fill="none" stroke="#fff" stroke-width="3"/>
+              <circle cx="300" cy="62" r="5" fill="#dcff3c"/>
+              <path d="M300 62 H332" stroke="#0b1830" stroke-width="1.5"/>
+              <text x="20" y="164" font-size="12.5" fill="#fff">vệt 14 frame: dày 2 → 12 px, mờ → sáng</text>
+              <text x="20" y="28" font-size="12.5" fill="#fff">viền r = 11 · vòng sáng r = 16</text>
+            </svg>
+            <figcaption>Hình phóng to gấp 2. Bán kính là số cố định trong code, không đổi theo bóng xa hay gần camera.</figcaption>
+          </figure>
+          <div>
+            <div class="plain"><span class="lb">Nói đơn giản</span>Vẽ một lớp sáng riêng, làm nhòe cho giống đèn neon, rồi cộng lên ảnh gốc. Phép cộng chỉ làm sáng thêm nên không che mất hình thật bên dưới.</div>
+            <div class="scroll"><table><thead><tr><th>Lớp</th><th class="n">Kích thước</th><th>Cách tính</th></tr></thead><tbody>
+              <tr><td>Vệt đuôi</td><td class="n">2 → 12 px</td><td>Độ dày = 2 + 10·t, độ sáng = 35% + 65%·t, với t đi từ 0 (cũ nhất) đến 1 (mới nhất)</td></tr>
+              <tr><td>Vòng sáng</td><td class="n">r = 16</td><td>Đĩa đặc, làm nhòe với sigma 7, chỉ vẽ khi frame này thấy bóng</td></tr>
+              <tr><td>Viền trắng</td><td class="n">r = 11</td><td>Vòng rỗng dày 2 px để mắt bắt đúng vị trí</td></tr>
+              <tr><td>Elip điểm nảy</td><td class="n">8 + 1.2·tuổi</td><td>To dần và mờ dần trong 25 frame, dẹt 3 lần cho giống nằm trên sân</td></tr>
+            </tbody></table></div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ketqua" style="background:var(--soft)">
+  <div class="wrap">
+    <h2>Sân gần như luôn được tìm thấy, bóng chỉ thấy 33–77% thời gian</h2>
+    <p>Video mẫu (Djokovic – Sonego, 7 giây) thấy bóng ở 201/214 frame (94%). Nhưng video đó cùng nguồn với dữ liệu tác giả gốc dùng để test, nên kết quả đẹp hơn thực tế. Trên 5 đoạn 20 giây từ 5 trận khác mà hệ thống chưa từng thấy:</p>
+    <div class="cols">
+      <div class="card">
+        <h3>Tỉ lệ frame tìm thấy</h3>
+        <p class="foot" style="margin:4px 0 0"><span style="display:inline-block;width:12px;height:12px;background:var(--court);border-radius:2px;vertical-align:-1px"></span> sân &nbsp; <span style="display:inline-block;width:12px;height:12px;background:var(--accent);border-radius:2px;vertical-align:-1px"></span> bóng</p>
+        <div class="bars" id="bars"></div>
+        <p class="foot" style="margin-top:12px">Số % bóng tính trên cả 20 giây, kể cả lúc nghỉ giữa 2 điểm khi không có bóng trong cuộc, nên tỉ lệ thật của model cao hơn một chút. Nhưng độ chênh với sân vẫn rất lớn.</p>
+      </div>
+      <div class="card">
+        <h3>21 số km/h đo được</h3>
+        <div class="chips" id="chips"></div>
+        <p class="foot"><span class="sp ok" style="font-size:13px;padding:2px 6px;min-width:0">11</span> hợp lý (55–159 km/h, bay 16–31 m), chưa có radar để đối chiếu.<br>
+        <span class="sp nh" style="font-size:13px;padding:2px 6px;min-width:0">4</span> không tìm được người đánh nên phải chiếu bóng xuống đất, số bị cao lên.<br>
+        <span class="sp bad" style="font-size:13px;padding:2px 6px;min-width:0">6</span> sai rõ: bay dưới 6 m hoặc dưới 0.2 s, do ghép nhầm cú đánh với điểm nảy.</p>
+      </div>
+    </div>
+    <p style="margin-top:20px"><b>Kết luận:</b> chỗ nghẽn là <b>tìm bóng</b>, không phải tìm sân. Mất bóng thì thiếu điểm nảy, thiếu điểm nảy thì ghép sai cặp đánh–nảy, và số km/h sai theo. Vì vậy nâng cấp bước 2 và 3 sẽ có lợi nhất.</p>
+  </div>
+</section>
+
+<section class="band" id="nangcap">
+  <div class="wrap">
+    <h2>Nâng cấp tìm bóng: bản nào thay được TrackNet v1</h2>
+    <p>Từ 2019 đến nay đã có nhiều bản kế nhiệm. Nhưng muốn dùng ngay thì cần đủ 2 điều kiện: <b>có code</b> và <b>có weights đã train cho tennis</b>. Nếu chỉ có weights cầu lông thì phải tự gán nhãn dữ liệu tennis và train lại.</p>
+    <div class="scroll" style="margin-top:14px"><table class="stack"><thead><tr><th>Bản</th><th class="n">Năm</th><th>Ý tưởng mới</th><th>Weights tennis công khai</th></tr></thead><tbody>
+      <tr><td><b>TrackNet v1</b> (đang dùng)</td><td class="n">2019</td><td>3 frame vào, 1 heatmap ra</td><td>Có (yastrebksv)</td></tr>
+      <tr><td>TrackNetV2</td><td class="n">2020</td><td>Thêm đường tắt kiểu U-Net; 3 frame vào, 3 heatmap ra nên chạy nhanh hơn</td><td>Có (trong kho WASB)</td></tr>
+      <tr><td>TrackNetV3</td><td class="n">2023</td><td>Thêm ảnh nền (median) để tách bóng khỏi sân, và một mạng thứ 2 điền chỗ mất bóng</td><td>Không. Weights chính thức chỉ có cho cầu lông</td></tr>
+      <tr><td><b>WASB</b></td><td class="n">2023</td><td>Mạng HRNet giữ ảnh độ phân giải cao suốt quá trình; có dự đoán vị trí bóng theo chuyển động</td><td><b>Có</b>, giấy phép MIT</td></tr>
+      <tr><td>TrackNetV4</td><td class="n">2024</td><td>Cho model "nhìn" thêm phần ảnh thay đổi giữa các frame</td><td>Code TensorFlow; link weights trong repo còn trống</td></tr>
+      <tr><td>TrackNetV5</td><td class="n">2025</td><td>Giữ cả hướng chuyển động, thêm khối sửa heatmap theo thời gian</td><td>Không. Công ty giữ kín weights</td></tr>
+    </tbody></table></div>
+
+    <div class="cols" style="margin-top:26px">
+      <div>
+        <h3 style="margin-bottom:6px">Trên cùng một bộ dữ liệu tennis, WASB tìm bóng tốt nhất</h3>
+        <p class="foot" style="margin:0">Điểm F1 trên phần test của bộ tennis TrackNet (5,675 frame). Chỉ tính đúng khi đoán lệch không quá 4 pixel. Số lấy từ bảng 2 của bài báo WASB.</p>
+        <div class="bars" id="f1"></div>
+      </div>
+      <div>
+        <p><b>F1 đọc thế nào?</b> F1 gộp 2 câu hỏi. Một là khi model báo có bóng thì đúng bao nhiêu lần. Hai là khi có bóng thật thì model tìm ra bao nhiêu lần. 100 là hoàn hảo.</p>
+        <p>WASB nhận 3 frame một lượt. Ở dòng "xem mỗi frame 3 lần", các lượt trượt từng frame một nên mỗi frame nằm trong 3 lượt khác nhau, gộp lại chính xác hơn. Đổi lại chậm hơn khoảng 40% (35 so với 58 frame/giây trên GPU của bài báo).</p>
+        <p class="foot">TrackNet v1 không có trong bảng này. Muốn biết v1 thua bao nhiêu, mình phải tự chạy v1 trên cùng phần test đó.</p>
+      </div>
+    </div>
+
+    <div class="reco">
+      <h3>Đề xuất, chưa chốt</h3>
+      <ol style="margin:0;padding-left:20px">
+        <li><b>Đo trước khi đổi.</b> Chạy v1 và WASB trên phần test tennis của WASB, cộng thêm khoảng 300 frame tự gán nhãn từ 5 video ở trên. Có số thì mới nói được là nâng cấp hơn bao nhiêu.</li>
+        <li><b>Thay bước 2 + 3 bằng WASB.</b> Có sẵn weights tennis, giấy phép MIT, và đã có sẵn luật dự đoán vị trí bóng, đúng chỗ đang yếu ở bước 3.</li>
+        <li><b>Chưa đụng tới sân.</b> Court net đang tìm thấy sân 90–100% thời gian. Họ TrackNet cũng không có bản mới nào cho sân. Chỉ thay khi đo được lỗi cụ thể.</li>
+        <li>V3, V4, V5 để làm phần so sánh trong báo cáo. Muốn chạy thật thì phải tự train trên Colab với dữ liệu tennis.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="nguon" style="padding-top:0">
+  <div class="wrap">
+    <h2>Nguồn</h2>
+    <ul class="src">
+      <li>Huang et al., TrackNet, 2019: <a href="https://arxiv.org/abs/1907.03698">arxiv.org/abs/1907.03698</a></li>
+      <li>Tarashima et al., WASB, BMVC 2023: <a href="https://arxiv.org/abs/2311.05237">arxiv.org/abs/2311.05237</a>, code và weights: <a href="https://github.com/nttcom/WASB-SBDT">github.com/nttcom/WASB-SBDT</a> (MODEL_ZOO.md)</li>
+      <li>TrackNetV3: <a href="https://github.com/qaz812345/TrackNetV3">github.com/qaz812345/TrackNetV3</a> (weights train trên Shuttlecock Trajectory Dataset, cầu lông)</li>
+      <li>TrackNetV4: <a href="https://arxiv.org/abs/2409.14543">arxiv.org/abs/2409.14543</a>, <a href="https://github.com/TrackNetV4/TrackNetV4">github.com/TrackNetV4/TrackNetV4</a></li>
+      <li>TrackNetV5: <a href="https://arxiv.org/abs/2512.02789">arxiv.org/abs/2512.02789</a>, SDK: <a href="https://github.com/thaonan/TrackNetV5-SDK">github.com/thaonan/TrackNetV5-SDK</a></li>
+      <li>Weights đang dùng: <a href="https://github.com/yastrebksv/TennisProject">yastrebksv/TennisProject</a>, <a href="https://github.com/yastrebksv/TennisCourtDetector">yastrebksv/TennisCourtDetector</a></li>
+      <li>Số liệu kết quả: <code>docs/TECHNICAL.md</code> mục 2 và 2.1, ngày 28/11/2026</li>
+    </ul>
+  </div>
+</section>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+// ---- phối cảnh camera phát sóng: toạ độ sân (mét) -> pixel khung 1280x720
+const Z0=14,S=970,HC=8565,YH=-11.8;
+const P=(u,v)=>{const z=Z0+(23.77-v);return [640+(u-5.485)*S/z,YH+HC/z]};
+const f=n=>Math.round(n*10)/10;
+const pt=(u,v)=>P(u,v).map(f).join(' ');
+const LINES=[[0,0,10.97,0],[0,23.77,10.97,23.77],[0,0,0,23.77],[10.97,0,10.97,23.77],[1.37,0,1.37,23.77],[9.6,0,9.6,23.77],[1.37,5.485,9.6,5.485],[1.37,18.285,9.6,18.285],[5.485,5.485,5.485,18.285],[5.485,0,5.485,.3],[5.485,23.47,5.485,23.77]];
+const KP=[[0,0],[10.97,0],[0,23.77],[10.97,23.77],[1.37,0],[1.37,23.77],[9.6,0],[9.6,23.77],[1.37,5.485],[9.6,5.485],[1.37,18.285],[9.6,18.285],[5.485,5.485],[5.485,18.285]];
+const courtLines=(stroke,w)=>LINES.map(l=>`<path d="M${pt(l[0],l[1])} L${pt(l[2],l[3])}" stroke="${stroke}" stroke-width="${w}"/>`).join('');
+const poly=a=>a.map(q=>pt(q[0],q[1])).join(' ');
+
+// ---- người: chân ở (x,y), cao h px
+const person=(x,y,h,shirt)=>{const k=h/146;return `<g transform="translate(${f(x)} ${f(y)}) scale(${f(k*100)/100})">
+<ellipse cx="0" cy="0" rx="34" ry="7" fill="#0b2347" opacity=".45"/>
+<rect x="-15" y="-62" width="12" height="60" rx="5" fill="#f1d3b5"/><rect x="3" y="-62" width="12" height="60" rx="5" fill="#e6c4a3"/>
+<rect x="-18" y="-80" width="36" height="24" rx="4" fill="#14335c"/>
+<rect x="-20" y="-124" width="40" height="48" rx="10" fill="${shirt}"/>
+<circle cx="0" cy="-134" r="12" fill="#f1d3b5"/><path d="M-12 -138 Q0 -152 12 -138" fill="#3b2a1e"/>
+<path d="M16 -114 L44 -96" stroke="#f1d3b5" stroke-width="9" stroke-linecap="round"/>
+<path d="M44 -96 L60 -84" stroke="#222" stroke-width="5"/><ellipse cx="72" cy="-74" rx="14" ry="19" transform="rotate(-40 72 -74)" fill="none" stroke="#0b1830" stroke-width="5"/>
+</g>`};
+
+// ---- khán đài: chấm người xem, seeded random
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const crowd=()=>{let s='';for(let i=0;i<520;i++){const x=rnd()*1280,y=rnd()*140+6;s+=`<circle cx="${f(x)}" cy="${f(y)}" r="${f(3+rnd()*3)}" fill="${['#2a4c7c','#36598a','#1d3a63','#4a6b97','#8a6e5a'][Math.floor(rnd()*5)]}"/>`}return s};
+
+// ---- đường bóng
+const H=[834,577],C=[720,300],B=P(3.2,3.5);
+const bez=t=>[(1-t)**2*H[0]+2*(1-t)*t*C[0]+t*t*B[0],(1-t)**2*H[1]+2*(1-t)*t*C[1]+t*t*B[1]];
+const tr=[];for(let i=0;i<11;i++)tr.push(bez(.55+.045*i));for(let k=1;k<=3;k++)tr.push([B[0]-4*k,B[1]-9*k]);
+const ball=tr[tr.length-1];
+const trailSegs=(op)=>{let s='';const n=tr.length;for(let k=1;k<n;k++){const t=k/n,w=Math.max(1,Math.floor(2+10*t)),b=.35+.65*t;s+=`<path d="M${f(tr[k-1][0])} ${f(tr[k-1][1])} L${f(tr[k][0])} ${f(tr[k][1])}" stroke="rgb(${Math.round(220*b)},${Math.round(255*b)},${Math.round(60*b)})" stroke-width="${w}" stroke-linecap="round" opacity="${op}"/>`}return s};
+
+const callout=(L,x,y,tx,ty)=>`<path d="M${tx} ${ty} L${x} ${y}" stroke="#fff" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="24" fill="#0b1830" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y+9}" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="28" fill="#fff">${L}</text>`;
+
+const near=P(7.2,25.2),far=P(4,-1.2);
+const nearH=1.85*S/(Z0+23.77-25.2),farH=1.85*S/(Z0+23.77+1.2);
+const net0=P(-.914,11.885),net1=P(11.884,11.885),netH=.914*S/(Z0+11.885);
+const kps=KP.map(q=>P(q[0],q[1]));
+// minimap
+const mm={x:1084,y:440,s:8.6};const M=(u,v)=>[f(mm.x+18+u*mm.s),f(mm.y+28+v*mm.s)];
+const mmLines=LINES.map(l=>`<path d="M${M(l[0],l[1]).join(' ')} L${M(l[2],l[3]).join(' ')}" stroke="#fff" stroke-width="1.3"/>`).join('');
+
+document.getElementById('hero').innerHTML=`
+<defs><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1f3a"/><stop offset="1" stop-color="#16345d"/></linearGradient></defs>
+<rect width="1280" height="720" fill="url(#sky)"/>${crowd()}
+<rect y="150" width="1280" height="40" fill="#0f2a4d"/><rect y="186" width="1280" height="4" fill="#25497a"/>
+<polygon points="${poly([[-16,-6],[27,-6],[27,28],[-16,28]])}" fill="#3f73b5"/>
+<polygon points="${poly([[0,0],[10.97,0],[10.97,23.77],[0,23.77]])}" fill="#24589e"/>
+<g fill="none" stroke-linecap="round">${courtLines('#fff',3)}</g>
+${person(far[0],far[1],farH,'#f4a259')}
+<polygon points="${f(net0[0])},${f(net0[1])} ${f(net1[0])},${f(net1[1])} ${f(net1[0])},${f(net1[1]-netH)} ${f(net0[0])},${f(net0[1]-netH)}" fill="#0b1830" opacity=".55"/>
+<path d="M${f(net0[0])} ${f(net0[1]-netH)} L${f(net1[0])} ${f(net1[1]-netH)}" stroke="#fff" stroke-width="4"/>
+<path d="M${f(net0[0])} ${f(net0[1])} V${f(net0[1]-netH-4)} M${f(net1[0])} ${f(net1[1])} V${f(net1[1]-netH-4)}" stroke="#c9d3df" stroke-width="5"/>
+${person(near[0],near[1],nearH,'#ffffff')}
+<ellipse cx="${f(B[0])}" cy="${f(B[1])}" rx="12" ry="4" fill="none" stroke="#fff" stroke-width="2.5"/>
+<g filter="url(#gl)">${trailSegs(1)}<circle cx="${f(ball[0])}" cy="${f(ball[1])}" r="16" fill="#ffe650"/></g>
+${trailSegs(.6)}
+<circle cx="${f(ball[0])}" cy="${f(ball[1])}" r="11" fill="none" stroke="#fff" stroke-width="2"/>
+<circle cx="${f(ball[0])}" cy="${f(ball[1])}" r="4" fill="#dcff3c"/>
+<g fill="none" stroke="#5fe3ff" stroke-width="2.5" stroke-dasharray="5 4">${kps.map(k=>`<circle cx="${f(k[0])}" cy="${f(k[1])}" r="9"/>`).join('')}</g>
+<rect x="${f(near[0]-46)}" y="${f(near[1]-nearH-12)}" width="${f(150)}" height="${f(nearH+20)}" fill="none" stroke="#ffc828" stroke-width="3" stroke-dasharray="10 7"/>
+<circle cx="${f(near[0])}" cy="${f(near[1])}" r="7" fill="#ffc828" stroke="#0b1830" stroke-width="2"/>
+<rect x="598" y="96" width="158" height="50" rx="10" fill="#10141c" fill-opacity=".9" stroke="#ffc828" stroke-width="2.5"/>
+<text x="677" y="131" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="32" fill="#fff">135 km/h</text>
+<rect x="28" y="26" width="236" height="92" rx="14" fill="#10141c" fill-opacity=".88"/><rect x="28" y="26" width="6" height="92" rx="3" fill="#ffc828"/>
+<text x="50" y="58" font-size="19" fill="#c9d3df" font-family="Be Vietnam Pro,sans-serif">Cú vừa rồi</text>
+<text x="50" y="102" font-size="38" font-weight="700" fill="#fff" font-family="Barlow Condensed,sans-serif">135 km/h</text>
+<rect x="${mm.x}" y="${mm.y}" width="132" height="260" rx="14" fill="#10141c" fill-opacity=".88"/>
+<rect x="${M(0,0)[0]}" y="${M(0,0)[1]}" width="${f(10.97*mm.s)}" height="${f(23.77*mm.s)}" fill="#24589e"/>${mmLines}
+<path d="M${M(7.2,25.2).join(' ')} L${M(3.2,3.5).join(' ')}" stroke="#ffc828" stroke-width="2.5"/><circle cx="${M(3.2,3.5)[0]}" cy="${M(3.2,3.5)[1]}" r="5" fill="#ffc828"/>
+${callout('A',492,205,f(ball[0]-12),f(ball[1]))}
+${callout('C',510,268,f(B[0]-12),f(B[1]+2))}
+${callout('B',205,642,f(kps[2][0]-8),f(kps[2][1]+6))}
+${callout('D',925,545,f(near[0]+104),f(near[1]-70))}
+${callout('E',794,121,756,121)}
+${callout('F',1046,432,1084,450)}
+`;
+
+// ---- hình bước 4: sân nhìn từ trên <-> sân trong ảnh
+{const s=5.4,ox=20,oy=22,T=(u,v)=>[f(ox+u*s),f(oy+v*s)];
+ const k=.24,dx=110,dy=8,Q=(u,v)=>{const p=P(u,v);return [f(dx+p[0]*k),f(dy+p[1]*k)]};
+ let g=`<rect x="${ox}" y="${oy}" width="${f(10.97*s)}" height="${f(23.77*s)}" fill="#24589e"/>`;
+ g+=LINES.map(l=>`<path d="M${T(l[0],l[1]).join(' ')} L${T(l[2],l[3]).join(' ')}" stroke="#fff" stroke-width="1.5"/>`).join('');
+ g+=`<polygon points="${[[0,0],[10.97,0],[10.97,23.77],[0,23.77]].map(q=>Q(q[0],q[1]).join(',')).join(' ')}" fill="#24589e"/>`;
+ g+=LINES.map(l=>`<path d="M${Q(l[0],l[1]).join(' ')} L${Q(l[2],l[3]).join(' ')}" stroke="#fff" stroke-width="1.5"/>`).join('');
+ [2,3,12].forEach(i=>{const a=T(...KP[i]),b=Q(...KP[i]);g+=`<path d="M${a.join(' ')} L${b.join(' ')}" stroke="#ffc828" stroke-width="1.2" stroke-dasharray="4 3"/>`});
+ g+=KP.map(q=>{const a=T(...q),b=Q(...q);return `<circle cx="${a[0]}" cy="${a[1]}" r="3.4" fill="#dcff3c" stroke="#0b1830"/><circle cx="${b[0]}" cy="${b[1]}" r="3.4" fill="#dcff3c" stroke="#0b1830"/>`}).join('');
+ g+=`<text x="${ox}" y="${oy+23.77*s+18}" font-size="12.5" fill="currentColor">sân chuẩn (mét)</text><text x="200" y="196" font-size="12.5" fill="currentColor">sân trong ảnh (pixel)</text><text x="128" y="16" font-size="12.5" fill="currentColor">homography</text>`;
+ document.getElementById('courtfig').innerHTML=g;}
+
+// ---- hình bước 8: tốc độ giảm dần theo quãng đường
+{const k=.020164,v0=134.7,d=23.4,L=48,R=340,T=24,Bt=160,x=s=>L+s/d*(R-L),y=v=>Bt-(v-60)/(140-60)*(Bt-T);
+ let p='';for(let i=0;i<=40;i++){const s=d*i/40;p+=(i?'L':'M')+f(x(s))+' '+f(y(v0*Math.exp(-k*s)))}
+ const vend=v0*Math.exp(-k*d),avg=105.4;
+ document.getElementById('dragfig').innerHTML=`
+ <path d="M${L} ${T} V${Bt} H${R}" fill="none" stroke="currentColor" stroke-opacity=".35"/>
+ ${[60,100,140].map(v=>`<text x="${L-8}" y="${f(y(v)+4)}" text-anchor="end" font-size="12" fill="currentColor" opacity=".7">${v}</text>`).join('')}
+ <text x="${L}" y="${Bt+18}" font-size="12" fill="currentColor" opacity=".7">0 m</text><text x="${R}" y="${Bt+18}" text-anchor="end" font-size="12" fill="currentColor" opacity=".7">23.4 m</text>
+ <text x="${(L+R)/2}" y="${Bt+34}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".7">quãng đường bay</text>
+ <path d="M${L} ${f(y(avg))} H${R}" stroke="#ffc828" stroke-width="2" stroke-dasharray="6 4"/>
+ <path d="${p}" fill="none" stroke="#1f4f93" stroke-width="3.5"/>
+ <circle cx="${L}" cy="${f(y(v0))}" r="5" fill="#1f4f93"/><circle cx="${R}" cy="${f(y(vend))}" r="5" fill="#1f4f93"/>
+ <text x="${L+10}" y="${f(y(v0))-6}" font-size="12.5" font-weight="700" fill="currentColor">135 lúc rời vợt</text>
+ <text x="${R-6}" y="${f(y(vend))+20}" text-anchor="end" font-size="12.5" fill="currentColor">84 lúc chạm đất</text>
+ <text x="${R}" y="${f(y(avg))-7}" text-anchor="end" font-size="12.5" fill="currentColor">trung bình 105</text>
+ <text x="6" y="14" font-size="12" fill="currentColor" opacity=".7">km/h</text>`;}
+
+// ---- hình bước 9: vệt đuôi
+{let s='';const n=14;for(let k=1;k<n;k++){const t=k/n,w=2*Math.max(1,Math.floor(2+10*t)),b=.35+.65*t,x0=20+(k-1)*21.5,x1=20+k*21.5,yf=q=>140-(q-20)*.2-((q-20)/280)**2*22;
+ s+=`<path d="M${f(x0)} ${f(yf(x0))} L${f(x1)} ${f(yf(x1))}" stroke="rgb(${Math.round(220*b)},${Math.round(255*b)},${Math.round(60*b)})" stroke-width="${w}" stroke-linecap="round"/>`}
+ document.getElementById('trail9').innerHTML=s;}
+
+// ---- demo chọn đốm
+const FR=[
+ {c:[{x:400,y:300,a:9,n:'bóng'},{x:900,y:560,a:6,n:'giày trắng'}]},
+ {c:[{x:440,y:270,a:8,n:'bóng'},{x:905,y:560,a:10,n:'giày trắng'}]},
+ {c:[{x:910,y:560,a:11,n:'giày trắng'}],hide:'bóng bị lưới che'},
+ {c:[{x:515,y:215,a:5,n:'bóng'},{x:912,y:560,a:12,n:'giày trắng'}]},
+ {c:[{x:550,y:190,a:6,n:'bóng'},{x:915,y:562,a:12,n:'giày trắng'}]}];
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const run=mode=>{const out=[];let prev=null,last=null,vel={x:0,y:0},gap=0;
+ for(const fr of FR){const cs=fr.c;let pick=null,why='',pred=null,gate=80;
+  if(mode==='old'){
+   if(!cs.length){why='không có đốm nào'}
+   else if(!prev){pick=cs.reduce((a,b)=>b.a>a.a?b:a);why='frame trước không có bóng, nên chọn đốm <b>to nhất</b>'}
+   else{const b=cs.reduce((a,c)=>dist(c,prev)<dist(a,prev)?c:a);if(dist(b,prev)<80){pick=b;why=`chọn đốm <b>gần vị trí trước nhất</b> (cách ${Math.round(dist(b,prev))} px, dưới 80)`}else why=`đốm gần nhất cách ${Math.round(dist(b,prev))} px, quá 80, nên <b>bỏ</b>`}
+   out.push({pick,why,prevPt:prev,pred:prev,gate:prev?80:0});prev=pick;
+  }else{
+   gap++;
+   if(last){pred={x:last.x+vel.x*gap,y:last.y+vel.y*gap};gate=80*gap}
+   if(!cs.length){why='không có đốm nào'}
+   else if(!last){pick=cs.reduce((a,b)=>b.a>a.a?b:a);why='chưa từng thấy bóng, nên chọn đốm <b>to nhất</b>'}
+   else{const b=cs.reduce((a,c)=>dist(c,pred)<dist(a,pred)?c:a);if(dist(b,pred)<gate){pick=b;why=`chọn đốm gần <b>vị trí dự đoán</b> nhất (cách ${Math.round(dist(b,pred))} px, vòng cho phép ${gate} px)`}else why=`đốm gần nhất cách vị trí dự đoán ${Math.round(dist(b,pred))} px, quá ${gate}, nên bỏ; <b>vẫn nhớ</b> lần cuối thấy bóng`}
+   out.push({pick,why,prevPt:last,pred,gate:last?gate:0});
+   if(pick){if(last)vel={x:(pick.x-last.x)/gap,y:(pick.y-last.y)/gap};last=pick;gap=0}
+  }}
+ return out};
+const RES={old:run('old'),new:run('new')};
+let cur=0,mode='old';
+const dsv=document.getElementById('demo'),say=document.getElementById('say'),fb=document.getElementById('frames');
+fb.innerHTML=FR.map((_,i)=>`<button id="fr${i}" aria-pressed="false">Frame ${i+1}</button>`).join('');
+const draw=()=>{const fr=FR[cur],r=RES[mode][cur];
+ let g=`<defs><radialGradient id="dh"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#dcff3c"/><stop offset="1" stop-color="#dcff3c" stop-opacity="0"/></radialGradient></defs>`;
+ g+=`<g fill="none" stroke="#ffffff" stroke-opacity=".14">${courtLines('#ffffff',2)}</g>`;
+ g+=`<text x="30" y="52" font-size="30" fill="#9fb0c6" font-family="Be Vietnam Pro,sans-serif">Frame ${cur+1} · ${mode==='old'?'luật hiện tại':'có dự đoán'}</text>`;
+ if(r.pred){g+=`<circle cx="${r.pred.x}" cy="${r.pred.y}" r="${r.gate}" fill="#5fe3ff" fill-opacity=".07" stroke="#5fe3ff" stroke-width="2.5" stroke-dasharray="10 8"/>`;
+  g+=`<text x="${r.pred.x-r.gate-14}" y="${r.pred.y+8}" text-anchor="end" font-size="24" fill="#5fe3ff">${mode==='old'?'vị trí frame trước':'vị trí dự đoán'} · ${r.gate} px</text>`;
+  g+=`<path d="M${r.pred.x-12} ${r.pred.y} H${r.pred.x+12} M${r.pred.x} ${r.pred.y-12} V${r.pred.y+12}" stroke="#5fe3ff" stroke-width="3"/>`}
+ for(const c of fr.c){const rad=10+c.a*2.6;g+=`<circle cx="${c.x}" cy="${c.y}" r="${rad*1.8}" fill="url(#dh)"/><text x="${c.x}" y="${c.y+rad*1.8+30}" text-anchor="middle" font-size="24" fill="#e6edf7">${c.n} · ${c.a} px</text>`}
+ if(r.pick){const ok=r.pick.n==='bóng';g+=`<circle cx="${r.pick.x}" cy="${r.pick.y}" r="40" fill="none" stroke="${ok?'#dcff3c':'#ff6b6b'}" stroke-width="5"/><text x="${r.pick.x+52}" y="${r.pick.y-30}" font-size="30" font-weight="700" fill="${ok?'#dcff3c':'#ff6b6b'}">${ok?'chọn: đúng bóng':'chọn: nhầm!'}</text>`}
+ else g+=`<text x="640" y="120" text-anchor="middle" font-size="34" font-weight="700" fill="#ffc828">Không chọn đốm nào → frame này "mất bóng"</text>`;
+ if(fr.hide)g+=`<text x="470" y="250" text-anchor="middle" font-size="24" fill="#9fb0c6">(${fr.hide})</text>`;
+ dsv.innerHTML=g;
+ const res=r.pick?(r.pick.n==='bóng'?'Kết quả: <b>đúng bóng</b>.':'Kết quả: <b style="color:var(--bad)">bám nhầm vào giày</b>.'):'Kết quả: <b>mất bóng</b>.';
+ let extra='';
+ if(mode==='old'&&cur===2)extra=' Vì frame này không chọn được, hệ thống quên luôn vị trí cũ. Sang frame 4 nó phải chọn lại từ đầu.';
+ if(mode==='old'&&cur===3)extra=' Đốm giày (12 px) to hơn bóng (5 px), nên luật "to nhất" chọn nhầm.';
+ if(mode==='old'&&cur===4)extra=' Giờ "vị trí frame trước" là chiếc giày, nên luật "gần nhất" giữ nó bám tiếp. Phải chờ mất dấu lần nữa mới có cơ hội sửa.';
+ if(mode==='new'&&cur===3)extra=' Hệ thống vẫn nhớ bóng 2 frame trước đang bay lên trên bên trái, nên đoán vị trí mới và nới vòng cho phép thành 160 px. Bóng thật nằm sát chỗ đoán.';
+ say.innerHTML=r.why.charAt(0).toUpperCase()+r.why.slice(1)+'. '+res+extra;
+ FR.forEach((_,i)=>document.getElementById('fr'+i).setAttribute('aria-pressed',i===cur));
+ document.getElementById('mOld').setAttribute('aria-pressed',mode==='old');document.getElementById('mNew').setAttribute('aria-pressed',mode==='new')};
+FR.forEach((_,i)=>document.getElementById('fr'+i).addEventListener('click',()=>{cur=i;draw()}));
+document.getElementById('mOld').addEventListener('click',()=>{mode='old';draw()});
+document.getElementById('mNew').addEventListener('click',()=>{mode='new';draw()});
+document.querySelector('.demo').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){cur=Math.min(4,cur+1);draw()}if(e.key==='ArrowLeft'){cur=Math.max(0,cur-1);draw()}});
+draw();
+
+// ---- kết quả
+const V=[['wimbledon_grass','cỏ',100,49],['barcelona_clay','đất nện',100,48],['usopen_hard','cứng',100,33],['wimbledon_grass2','cỏ',90,72],['challenger_clay','đất nện',100,77]];
+document.getElementById('bars').innerHTML=V.map(v=>`<div class="bar"><span class="t">${v[0].replace('_',' ')}<br><span class="foot">${v[1]}</span></span>
+<div class="track"><div class="fill" style="width:${v[2]}%;background:var(--court)"></div></div><span class="v">${v[2]}%</span>
+<div class="track"><div class="fill" style="width:${v[3]}%;background:var(--accent)"></div></div><span class="v">${v[3]}%</span></div>`).join('');
+const SP=[[84,'ok'],[21,'bad'],[55,'ok'],[86,'nh'],[118,'ok'],[112,'ok'],[78,'ok'],[25,'bad'],[159,'ok'],[20,'bad'],[43,'bad'],[37,'bad'],[105,'ok'],[170,'nh'],[119,'ok'],[146,'nh'],[121,'ok'],[198,'bad'],[152,'ok'],[128,'ok'],[167,'nh']];
+const ord={ok:0,nh:1,bad:2};
+document.getElementById('chips').innerHTML=SP.slice().sort((a,b)=>ord[a[1]]-ord[b[1]]||a[0]-b[0]).map(s=>`<span class="sp ${s[1]}">${s[0]}</span>`).join('');
+const F1=[['TrackNetV2',89.4],['ResTrackNetV2',90.3],['MonoTrack',92.1],['WASB',94.0],['WASB, xem mỗi frame 3 lần',95.6]];
+document.getElementById('f1').innerHTML=F1.map(r=>`<div class="bar" style="grid-template-columns:minmax(90px,150px) minmax(0,1fr) 46px"><span class="t" style="grid-row:auto">${r[0]}</span><div class="track" style="height:18px"><div class="fill" style="width:${(r[1]-80)/20*100}%;background:${r[0].startsWith('WASB')?'var(--court)':'var(--line)'}"></div></div><span class="v">${r[1].toFixed(1)}</span></div>`).join('')+'<p class="foot" style="margin:2px 0 0">Thanh bắt đầu từ 80 để thấy rõ chênh lệch.</p>';
+}
+</script>
+</body>
+</html>

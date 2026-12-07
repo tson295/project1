@@ -1,0 +1,51 @@
+{
+  "n_clips": 5,
+  "n_frames": 2799,
+  "n_visible": 0,
+  "models": {
+    "v1": {
+      "fps": 8.0,
+      "missing_frames": 0,
+      "detect_rate": {
+        "wimbledon_grass": 48.6,
+        "barcelona_clay": 47.2,
+        "usopen_hard": 32.6,
+        "wimbledon_grass2": 71.6,
+        "challenger_clay": 76.0
+      }
+    },
+    "v1_clean": {
+      "fps": 8.1,
+      "missing_frames": 0,
+      "detect_rate": {
+        "wimbledon_grass": 55.4,
+        "barcelona_clay": 64.7,
+        "usopen_hard": 45.1,
+        "wimbledon_grass2": 89.2,
+        "challenger_clay": 92.2
+      }
+    },
+    "tracknetv2": {
+      "fps": 37.4,
+      "missing_frames": 6,
+      "detect_rate": {
+        "wimbledon_grass": 87.8,
+        "barcelona_clay": 36.8,
+        "usopen_hard": 33.9,
+        "wimbledon_grass2": 78.0,
+        "challenger_clay": 86.0
+      }
+    },
+    "wasb": {
+      "fps": 53.2,
+      "missing_frames": 6,
+      "detect_rate": {
+        "wimbledon_grass": 68.8,
+        "barcelona_clay": 72.3,
+        "usopen_hard": 47.6,
+        "wimbledon_grass2": 76.4,
+        "challenger_clay": 93.2
+      }
+    }
+  }
+}

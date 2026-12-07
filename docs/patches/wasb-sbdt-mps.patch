@@ -1,0 +1,90 @@
+diff --git a/src/detectors/detector.py b/src/detectors/detector.py
+index 32245e7..ade9f18 100644
+--- a/src/detectors/detector.py
++++ b/src/detectors/detector.py
+@@ -40,9 +40,8 @@ class TracknetV2Detector(object):
+         _, self._transform = build_img_transforms(cfg)
+ 
+         self._device = cfg['runner']['device']
+-        if self._device!='cuda':
+-            assert 0, 'device=cpu not supported'
+-        if not torch.cuda.is_available():
++        # [Project_I patch] cho phép chạy trên mps/cpu (bản gốc chỉ nhận cuda)
++        if self._device=='cuda' and not torch.cuda.is_available():
+             assert 0, 'GPU NOT available'
+         self._gpus  = cfg['runner']['gpus']
+ 
+@@ -55,10 +54,11 @@ class TracknetV2Detector(object):
+                 log.info('Checkpoint is not specified, so it is set as the best model in {}'.format(output_dir))
+                 if not osp.exists(model_path):
+                     FileNotFoundError('{} not found'.format(model_path))
+-            checkpoint = torch.load(model_path)
++            checkpoint = torch.load(model_path, map_location='cpu', weights_only=True)  # [Project_I patch]
+             self._model.load_state_dict(checkpoint['model_state_dict'])
+             self._model = self._model.to(self._device)
+-            self._model = nn.DataParallel(self._model, device_ids=self._gpus)
++            if self._device=='cuda':
++                self._model = nn.DataParallel(self._model, device_ids=self._gpus)
+         else:
+             self._model = model
+ 
+diff --git a/src/runners/train_and_test.py b/src/runners/train_and_test.py
+index 1f1b230..966f006 100644
+--- a/src/runners/train_and_test.py
++++ b/src/runners/train_and_test.py
+@@ -116,8 +116,8 @@ class Trainer(BaseRunner):
+         if self._inference_video_before_train:  
+             self._vi_runner.run(model=self._model)
+         
+-        best_loss  = np.Inf
+-        best_f1acc = -np.Inf
++        best_loss  = np.inf
++        best_f1acc = -np.inf
+         #is_best    = False
+         for epoch in range(self._max_epoch):
+             log.info('(TRAIN) Epoch {}, lr: {}'.format(epoch+1, self._scheduler.get_last_lr()))
+diff --git a/src/trackers/intra_frame_peak.py b/src/trackers/intra_frame_peak.py
+index 53c3590..e8d030b 100644
+--- a/src/trackers/intra_frame_peak.py
++++ b/src/trackers/intra_frame_peak.py
+@@ -5,9 +5,9 @@ class IntraFramePeakTracker:
+         pass
+     
+     def update(self, frame_dets):
+-        best_score = - np.Inf
++        best_score = - np.inf
+         visi = False
+-        x, y = - np.Inf, - np.Inf
++        x, y = - np.inf, - np.inf
+         for det in frame_dets:
+             score = det['score']
+             if score > best_score:
+diff --git a/src/trackers/online.py b/src/trackers/online.py
+index 6e3c17f..511dbd3 100644
+--- a/src/trackers/online.py
++++ b/src/trackers/online.py
+@@ -49,9 +49,9 @@ class OnlineTracker:
+         self._track    = Track()
+ 
+     def _select_best(self, frame_dets):
+-        best_score = - np.Inf
++        best_score = - np.inf
+         visi       = False
+-        x, y       = - np.Inf, - np.Inf
++        x, y       = - np.inf, - np.inf
+ 
+         xy_pred = None
+     
+diff --git a/src/utils/evaluator.py b/src/utils/evaluator.py
+index 9abd394..27d6da0 100644
+--- a/src/utils/evaluator.py
++++ b/src/utils/evaluator.py
+@@ -131,7 +131,7 @@ class Evaluator(object):
+ 
+     @property
+     def rmse(self):
+-        _rmse = - np.Inf
++        _rmse = - np.inf
+         if len(self.sq_errs) > 0:
+             _rmse = np.sqrt(np.array(self.sq_errs).mean())
+         return _rmse
