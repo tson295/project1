@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from tennis.ball import WORK_H, WORK_W  # noqa: E402
 from tennis.court import CourtDetector  # noqa: E402
 from tennis.model import pick_device  # noqa: E402
-from tennis.pipeline import WEIGHTS  # noqa: E402
+from tennis.online import WEIGHTS  # noqa: E402
 
 SAMPLES_PER_S = 2
 

@@ -3,6 +3,7 @@
 Cách làm (giải thích cho người không học AI):
   1. Biết bóng rời vợt ở đâu (chân người đánh) và chạm đất ở đâu (điểm nảy),
      cả 2 đều nằm trên mặt sân -> đổi ra mét bằng homography.
+     Nếu bóng chưa chạm đất đã có người đánh lại (hit -> hit) thì điểm cuối là chân người đánh lại.
   2. Biết mất bao nhiêu frame -> đổi ra giây (video 30 frame = 1 giây).
   3. Quãng đường / thời gian = vận tốc TRUNG BÌNH trên đường bay.
   4. Nhưng bóng bị không khí cản nên chậm dần; radar trên TV đo tốc độ NGAY LÚC
@@ -30,33 +31,33 @@ def launch_speed(avg_speed: float, dist: float, k: float = K_DRAG) -> float:
 
 @dataclass
 class Shot:
+    kind: str                   # "hit_bounce": vợt -> chỗ nảy | "hit_hit": vợt -> vợt (bóng chưa chạm đất, vd. vô-lê)
     hit_frame: int
-    bounce_frame: int
-    end_frame: int              # frame của cú đánh tiếp theo (hoặc hết video)
-    hit_m: tuple                # vị trí người đánh trên sân (m)
-    bounce_m: tuple             # vị trí nảy (m)
+    to_frame: int               # frame của điểm cuối (lúc nảy, hoặc lúc người kia chạm vợt)
+    hit_m: tuple                # vị trí người đánh trên mặt sân (m)
+    to_m: tuple                 # điểm cuối trên mặt sân (m): chỗ nảy, hoặc chân người đánh tiếp
     hit_px: tuple
-    bounce_px: tuple
+    to_px: tuple
     dist_m: float
     time_s: float
     avg_kmh: float
     launch_kmh: float           # tốc độ lúc rời vợt (ước tính) -> số hiển thị
     hitter_found: bool          # False nếu không tìm thấy người -> độ tin cậy thấp
+    known_at: int = -1          # tốc độ này tính xong khi video đang ở frame nào (đo độ trễ)
 
     def to_dict(self):
         return asdict(self)
 
 
-def make_shot(hit_frame, bounce_frame, end_frame, hit_px, hit_m, bounce_px, bounce_m,
-              fps, hitter_found) -> Shot | None:
-    dist = math.dist(hit_m, bounce_m)
-    t = (bounce_frame - hit_frame) / fps
+def make_shot(kind, hit_frame, to_frame, hit_px, hit_m, to_px, to_m, fps, hitter_found) -> Shot | None:
+    dist = math.dist(hit_m, to_m)
+    t = (to_frame - hit_frame) / fps
     if t <= 0 or dist < 3.0:     # quá ngắn: không đáng tin (vd: tung bóng giao)
         return None
     avg = dist / t * 3.6
     v0 = launch_speed(dist / t, dist) * 3.6
     if not (20 <= v0 <= 270):    # ngoài khoảng vật lý hợp lý của tennis
         return None
-    return Shot(hit_frame, bounce_frame, end_frame, tuple(map(float, hit_m)), tuple(map(float, bounce_m)),
-                tuple(map(float, hit_px)), tuple(map(float, bounce_px)),
+    return Shot(kind, hit_frame, to_frame, tuple(map(float, hit_m)), tuple(map(float, to_m)),
+                tuple(map(float, hit_px)), tuple(map(float, to_px)),
                 round(dist, 2), round(t, 3), round(avg, 1), round(v0, 1), hitter_found)

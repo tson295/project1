@@ -1,0 +1,26 @@
+{
+ "wasb (1 lần = 3 frame)": {
+  "fp32": 50.59,
+  "fp16": 60.99
+ },
+ "court (1 frame)": {
+  "fp32": 79.62,
+  "fp16": 81.66
+ },
+ "tracknet v1 (1 frame)": {
+  "fp32": 93.15,
+  "fp16": 95.08
+ },
+ "cpu_ms": {
+  "wasb_chuan_bi_anh (1 frame)": 2.11,
+  "wasb_tim_dom (1 frame)": 2.67,
+  "resize_1280x720": 0.06,
+  "court_toan_bo (1 lần, gồm model)": 88.53
+ },
+ "info": {
+  "device": "mps",
+  "torch": "2.15.0",
+  "python": "3.12.16",
+  "cpu": "arm"
+ }
+}

@@ -11,7 +11,7 @@ import cv2
 import numpy as np
 import torch
 
-from .model import load_tracknet
+from .model import fast, load_tracknet
 
 NET_W, NET_H = 640, 360  # độ phân giải model được train
 WORK_W, WORK_H = 1280, 720  # hệ toạ độ làm việc của toàn bộ pipeline
@@ -61,7 +61,9 @@ class BallDetector:
         if not self.pending:
             return
         x = torch.from_numpy(np.stack([p[1] for p in self.pending])).to(self.device)
-        heats = self.model(x).argmax(dim=1).to(torch.uint8).cpu().numpy()  # (B,H,W) 0..255
+        with fast(self.device):
+            out = self.model(x)
+        heats = out.argmax(dim=1).to(torch.uint8).cpu().numpy()  # (B,H,W) 0..255
         for (idx, _), heat in zip(self.pending, heats):
             pos = self._choose(self._candidates(heat), self.prev)
             self.track[idx] = pos

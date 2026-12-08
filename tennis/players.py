@@ -8,6 +8,11 @@ import numpy as np
 
 from .court import COURT_L, COURT_W, Court
 
+# Kích thước ảnh đưa vào YOLO. Mặc định của YOLO là 640: người phía xa camera chỉ cao ~20 px, hay bị sót
+# (thử trên 7 cú đánh của người phía xa ở challenger_clay: 640 thấy 1/7, 1280 thấy 5/7). Chỉ chạy khi có cú đánh (~1 lần/giây)
+# nên chậm hơn một chút cũng không sao.
+IMGSZ = 1280
+
 
 class PlayerLocator:
     def __init__(self, weights: str = "yolo11n.pt", device: str = "cpu"):
@@ -16,14 +21,19 @@ class PlayerLocator:
         self.model = YOLO(weights)
         self.device = device
 
-    def hitter_feet(self, frame, ball_xy, court: Court, margin_m: float = 4.0):
-        """Trả về (feet_px, feet_m) của người đánh, hoặc None nếu không tìm được."""
-        res = self.model.predict(frame, classes=[0], conf=0.3, device=self.device, verbose=False)[0]
+    def predict(self, frame):
+        return self.model.predict(frame, classes=[0], conf=0.3, imgsz=IMGSZ, device=self.device, verbose=False)[0]
+
+    def hitter_feet(self, frame, ball_xy, court: Court, side_m: float = 4.0, back_m: float = 6.0):
+        """Trả về (feet_px, feet_m) của người đánh, hoặc None nếu không tìm được.
+        Chỉ nhận người đứng trong sân, cho lố ra 2 bên tối đa side_m và lùi sau biên cuối tối đa back_m
+        (sân đất nện người chơi hay đứng sâu 3–5 m; trọng tài biên, nhặt bóng thường đứng sát tường, xa hơn)."""
+        res = self.predict(frame)
         best, best_d = None, np.inf
         for x1, y1, x2, y2 in res.boxes.xyxy.cpu().numpy():
             feet = ((x1 + x2) / 2, y2)
             fm = court.to_meters([feet])[0]
-            inside = (-margin_m < fm[0] < COURT_W + margin_m) and (-margin_m < fm[1] < COURT_L + margin_m)
+            inside = (-side_m < fm[0] < COURT_W + side_m) and (-back_m < fm[1] < COURT_L + back_m)
             if not inside:
                 continue
             # khoảng cách từ bóng tới khung người (0 nếu bóng nằm trong khung)

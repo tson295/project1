@@ -5,8 +5,15 @@ and Tiny Objects in Sports Applications", 2019 (arXiv:1907.03698).
 Tên layer giữ giống bản cài đặt của yastrebksv/TrackNet để load được
 pretrained weights của họ (ball: 9 kênh vào / 256 kênh ra, court: 3 vào / 15 ra).
 """
+import contextlib
+
 import torch
 from torch import nn
+
+# Trên GPU NVIDIA (vd T4): tính bằng số thực 16-bit thay vì 32-bit.
+# T4 tính 16-bit nhanh hơn nhiều (đo: WASB 52 -> 20 ms, court 130 -> 30 ms), kết quả gần như y hệt.
+# Mac (mps) / CPU: không đổi gì. Tắt bằng --fp32.
+FP16 = True
 
 
 class ConvBlock(nn.Module):
@@ -58,6 +65,13 @@ def load_tracknet(path: str, in_channels: int, out_channels: int, device: str) -
     state = torch.load(path, map_location="cpu", weights_only=True)
     model.load_state_dict(state)
     return model.to(device).eval()
+
+
+def fast(device) -> contextlib.AbstractContextManager:
+    """Bọc lời gọi model: bật 16-bit nếu đang chạy trên GPU NVIDIA và FP16 = True."""
+    if FP16 and str(device).startswith("cuda"):
+        return torch.autocast("cuda", dtype=torch.float16)
+    return contextlib.nullcontext()
 
 
 def pick_device() -> str:

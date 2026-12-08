@@ -10,12 +10,15 @@ Chấm điểm giống hệt bài báo WASB (Bảng 2), áp dụng chung cho m�
 τ = 4 px như bài báo, kèm τ = 10 px (sát nhu cầu vẽ highlight hơn). Toạ độ tính ở độ phân giải gốc 1280×720.
 
 Các model:
-  v1        TrackNet v1 + luật chọn đốm hiện tại (tennis/ball.py), weights yastrebksv
-  v1_clean  như v1, thêm bước làm sạch quỹ đạo (tennis/events.py)
+  v1           TrackNet v1 + luật chọn đốm cũ (tennis/ball.py), weights yastrebksv
+  v1_clean     như v1, thêm bước làm sạch + lấp lỗ online (tennis/events.py: Cleaner)
+  wasb_online  WASB chạy theo dòng như trong pipeline thật (tennis/wasb.py + bỏ ứng viên đứng yên)
+  <tên>_fp32   như <tên> nhưng tắt chế độ 16-bit trên GPU NVIDIA (để kiểm tra 16-bit không làm giảm độ chính xác)
   tracknetv2, wasb   code + weights của WASB-SBDT (nttcom), cách chạy theo GET_STARTED.md của họ
+               (cần môi trường của WASB: hydra, timm...)
 
-Chạy bằng môi trường của WASB (cần hydra, timm...):
-  third_party/WASB-SBDT/.venv/bin/python scripts/eval_ball.py --data data/tennis --models v1 v1_clean tracknetv2 wasb
+  .venv/bin/python scripts/eval_ball.py --models v1 v1_clean wasb_online
+  third_party/WASB-SBDT/.venv/bin/python scripts/eval_ball.py --models tracknetv2 wasb
 """
 import argparse
 import json
@@ -30,26 +33,28 @@ import torch
 ROOT = Path(__file__).resolve().parents[1]
 WASB_SRC = ROOT / "third_party" / "WASB-SBDT" / "src"
 TEST_GAMES = ["game8", "game9", "game10"]  # đổi bằng --games
+sys.path.insert(0, str(ROOT))
+import tennis.model as tennis_model  # noqa: E402
 
 
 # ------------------------------------------------------------------ GT
 def load_gt(data: Path, games):
-    """{(game, clip): [(frame_path, visible, x, y), ...]} theo thứ tự frame."""
-    sys.path.insert(0, str(WASB_SRC))
-    from utils import load_csv_tennis  # dùng đúng hàm đọc nhãn của WASB
+    """{(game, clip): [(frame_path, visible, x, y), ...]} theo thứ tự frame.
+    Có bóng = visibility 1 hoặc 2 và có toạ độ (giống hàm load_csv_tennis của WASB)."""
+    import csv
 
     clips = {}
     for g in games:
         for clip_dir in sorted((data / g).iterdir()):
             if not clip_dir.is_dir():
                 continue
-            gt = load_csv_tennis(str(clip_dir / "Label.csv"), [1, 2])
-            frames = sorted(p for p in clip_dir.glob("*.jpg"))
-            rows = []
-            for p in frames:
-                c = gt[int(p.stem)]["center"]
-                rows.append((str(p), bool(c.is_visible), float(c.x), float(c.y)))
-            clips[(g, clip_dir.name)] = rows
+            lab = {}
+            for r in csv.DictReader(open(clip_dir / "Label.csv")):
+                x, y = r["x-coordinate"].strip(), r["y-coordinate"].strip()
+                ok = r["visibility"].strip() in ("1", "2") and x not in ("", "nan") and y not in ("", "nan")
+                lab[int(Path(r["file name"]).stem)] = (ok, float(x) if ok else -1.0, float(y) if ok else -1.0)
+            frames = sorted(p for p in clip_dir.glob("*.jpg") if not p.name.startswith("._"))
+            clips[(g, clip_dir.name)] = [(str(p), *lab[int(p.stem)]) for p in frames]
     return clips
 
 
@@ -84,7 +89,7 @@ def score(preds: dict, clips: dict, tau: float):
 def run_v1(clips, device, clean: bool):
     sys.path.insert(0, str(ROOT))
     from tennis.ball import WORK_H, WORK_W, BallDetector
-    from tennis.events import interpolate_gaps, remove_outliers
+    from tennis.events import Cleaner
 
     det = BallDetector(str(ROOT / "weights" / "ball_tracknet.pt"), device)
     preds, t_model, n = {}, 0.0, 0
@@ -101,10 +106,38 @@ def run_v1(clips, device, clean: bool):
         t_model += time.time() - t0
         n += len(rows)
         if clean:
-            track = interpolate_gaps(remove_outliers(track))
+            c = Cleaner()
+            done = [q for j, p in enumerate(track) for q in c.push(j, p)] + c.flush()
+            track = [p for _, p in done]
         sx, sy = w0 / WORK_W, h0 / WORK_H
         for (path, *_), p in zip(rows, track):
             preds[path] = None if p is None else (p[0] * sx, p[1] * sy)
+    return preds, n / t_model
+
+
+# ------------------------------------------------------------------ WASB theo dòng (pipeline thật)
+def run_wasb_online(clips, device):
+    sys.path.insert(0, str(ROOT))
+    from tennis.events import StaticSpots
+    from tennis.wasb import BallSelector, WASBDetector
+
+    det = WASBDetector(str(ROOT / "weights" / "wasb" / "wasb_tennis_best.pth.tar"), device)
+    det.warmup(cv2.imread(next(iter(clips.values()))[0][0]))
+    preds, t_model, n = {}, 0.0, 0
+    for rows in clips.values():
+        det.reset()
+        det.n_seen = 0
+        static, sel = StaticSpots(30.0), BallSelector()
+        res = []
+        for path, *_ in rows:
+            img = cv2.imread(path)
+            t0 = time.time()
+            res += det.push(img)
+            t_model += time.time() - t0
+        res += det.flush()
+        for j, cands in res:
+            preds[rows[j][0]] = sel.update(static.filter(j, cands))
+        n += len(rows)
     return preds, n / t_model
 
 
@@ -117,7 +150,7 @@ def run_wasb(name, data: Path, device: str, games):
     from detectors import build_detector
     from trackers import build_tracker
 
-    ov = [f"dataset=tennis", f"dataset.root_dir={data}", f"runner.device={device}",
+    ov = ["dataset=tennis", f"dataset.root_dir={data}", f"runner.device={device}",
           "dataloader.test_num_workers=0", "dataloader.inference_video_num_workers=0",
           "dataset.test.matches=[" + ",".join(games) + "]",
           f"+output_dir={ROOT / 'outputs' / 'eval_ball' / 'hydra'}"]
@@ -154,11 +187,14 @@ def run_wasb(name, data: Path, device: str, games):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default=str(ROOT / "data" / "tennis"))
-    ap.add_argument("--models", nargs="+", default=["v1", "v1_clean", "tracknetv2", "wasb"])
-    ap.add_argument("--device", default="mps" if torch.backends.mps.is_available() else "cpu")
+    ap.add_argument("--models", nargs="+", default=["v1", "v1_clean", "wasb_online"])
+    ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else
+                    "mps" if torch.backends.mps.is_available() else "cpu")
     ap.add_argument("--out", default=str(ROOT / "outputs" / "eval_ball"))
     ap.add_argument("--games", nargs="+", default=TEST_GAMES)
     ap.add_argument("--no-gt", action="store_true", help="video thật chưa gán nhãn: chỉ đếm %% frame có bóng")
+    ap.add_argument("--score-only", action="store_true",
+                    help="không chạy model, chỉ chấm lại các file preds_<model>.json có sẵn trong --out (vd. kết quả kéo từ Colab)")
     args = ap.parse_args()
 
     data = Path(args.data).resolve()
@@ -171,12 +207,21 @@ def main():
 
     results = {}
     for m in args.models:
-        if m in ("v1", "v1_clean"):
-            preds, fps = run_v1(clips, args.device, clean=(m == "v1_clean"))
+        if args.score_only:
+            preds = {str(Path(k).resolve()): v for k, v in json.loads((out / f"preds_{m}.json").read_text()).items()}
+            fps = float("nan")
         else:
-            preds, fps = run_wasb(m, data, args.device, args.games)
+            # tên kết thúc bằng _fp32: chạy cùng model nhưng tắt chế độ 16-bit (chỉ khác trên GPU NVIDIA)
+            tennis_model.FP16 = not m.endswith("_fp32")
+            base = m.removesuffix("_fp32")
+            if base == "wasb_online":
+                preds, fps = run_wasb_online(clips, args.device)
+            elif base in ("v1", "v1_clean"):
+                preds, fps = run_v1(clips, args.device, clean=(base == "v1_clean"))
+            else:
+                preds, fps = run_wasb(base, data, args.device, args.games)
         missing = sum(1 for r in clips.values() for p, *_ in r if p not in preds)
-        results[m] = {"fps": round(fps, 1), "missing_frames": missing}
+        results[m] = {"fps": None if fps != fps else round(fps, 1), "missing_frames": missing}
         if args.no_gt:  # không có đáp án: chỉ đếm tỉ lệ frame có đoán bóng, theo từng video
             results[m]["detect_rate"] = {g: round(100 * sum(preds.get(p) is not None for k, r in clips.items() if k[0] == g
                                                             for p, *_ in r) / sum(len(r) for k, r in clips.items() if k[0] == g), 1)

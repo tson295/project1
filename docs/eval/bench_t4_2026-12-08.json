@@ -1,0 +1,55 @@
+{
+ "wasb (1 lần = 3 frame)": {
+  "fp32": 52.44,
+  "fp16": 19.74
+ },
+ "wasb (1 lần = 3 frame) cudnn.benchmark": {
+  "fp32": 52.74,
+  "fp16": 19.79
+ },
+ "court (1 frame)": {
+  "fp32": 130.12,
+  "fp16": 30.35
+ },
+ "court (1 frame) cudnn.benchmark": {
+  "fp32": 131.66,
+  "fp16": 30.73
+ },
+ "tracknet v1 (1 frame)": {
+  "fp32": 161.9,
+  "fp16": 40.32
+ },
+ "tracknet v1 (1 frame) cudnn.benchmark": {
+  "fp32": 165.84,
+  "fp16": 41.97
+ },
+ "cpu_ms": {
+  "wasb_chuan_bi_anh (1 frame)": 3.63,
+  "wasb_tim_dom (1 frame)": 0.7,
+  "resize_1280x720": 0.23,
+  "court_toan_bo (1 lần, gồm model)": 146.78
+ },
+ "info": {
+  "device": "cuda",
+  "torch": "2.11.0+cu130",
+  "python": "3.13.16",
+  "cpu": "x86_64",
+  "gpu": "Tesla T4",
+  "cuda": "13.0",
+  "cudnn": 92700,
+  "capability": [
+   7,
+   5
+  ],
+  "arch_list": [
+   "sm_75",
+   "sm_80",
+   "sm_86",
+   "sm_90",
+   "sm_100",
+   "sm_120"
+  ],
+  "matmul_fp32_tflops": 3.73,
+  "matmul_fp16_tflops": 22.35
+ }
+}

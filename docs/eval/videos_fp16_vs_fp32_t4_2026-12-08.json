@@ -1,0 +1,184 @@
+{
+ "note": "Cùng code, chạy 16-bit (videos) và 32-bit (videos_fp32, --fp32) trên Kaggle T4, 08/12/2026 (lần chạy 2, trước khi đổi luật tìm người đánh). So các cú đo được và thời gian.",
+ "videos": {
+  "sample": {
+   "same_shots": true,
+   "kmh_fp16": [
+    91.9,
+    116.0,
+    136.1,
+    132.3
+   ],
+   "kmh_fp32": [
+    92.0,
+    116.3,
+    136.1,
+    132.4
+   ],
+   "abs_diff_kmh": [
+    0.1,
+    0.3,
+    0.0,
+    0.1
+   ],
+   "analysis_fps_fp16": 41.5,
+   "analysis_fps_fp32": 23.2,
+   "court_ms_per_call_fp16": 70.9,
+   "court_ms_per_call_fp32": 172.5,
+   "ball_ms_per_frame_fp16": 14.3,
+   "ball_ms_per_frame_fp32": 21.88
+  },
+  "barcelona_clay": {
+   "same_shots": true,
+   "kmh_fp16": [
+    211.8,
+    130.1,
+    131.9,
+    112.0,
+    123.1,
+    112.8
+   ],
+   "kmh_fp32": [
+    212.2,
+    130.7,
+    132.6,
+    109.6,
+    123.5,
+    113.6
+   ],
+   "abs_diff_kmh": [
+    0.4,
+    0.6,
+    0.7,
+    2.4,
+    0.4,
+    0.8
+   ],
+   "analysis_fps_fp16": 39.0,
+   "analysis_fps_fp32": 23.1,
+   "court_ms_per_call_fp16": 73.2,
+   "court_ms_per_call_fp32": 173.9,
+   "ball_ms_per_frame_fp16": 15.45,
+   "ball_ms_per_frame_fp32": 22.0
+  },
+  "challenger_clay": {
+   "same_shots": true,
+   "kmh_fp16": [
+    171.9,
+    107.6,
+    188.3,
+    117.6,
+    168.3,
+    110.7,
+    109.2,
+    146.7,
+    152.0,
+    130.3,
+    140.7
+   ],
+   "kmh_fp32": [
+    171.7,
+    107.6,
+    188.2,
+    117.5,
+    168.3,
+    110.6,
+    109.6,
+    147.2,
+    151.9,
+    130.3,
+    137.3
+   ],
+   "abs_diff_kmh": [
+    0.2,
+    0.0,
+    0.1,
+    0.1,
+    0.0,
+    0.1,
+    0.4,
+    0.5,
+    0.1,
+    0.0,
+    3.4
+   ],
+   "analysis_fps_fp16": 42.1,
+   "analysis_fps_fp32": 23.0,
+   "court_ms_per_call_fp16": 66.5,
+   "court_ms_per_call_fp32": 172.5,
+   "ball_ms_per_frame_fp16": 14.59,
+   "ball_ms_per_frame_fp32": 22.59
+  },
+  "usopen_hard": {
+   "same_shots": true,
+   "kmh_fp16": [
+    74.6
+   ],
+   "kmh_fp32": [
+    74.5
+   ],
+   "abs_diff_kmh": [
+    0.1
+   ],
+   "analysis_fps_fp16": 43.2,
+   "analysis_fps_fp32": 22.9,
+   "court_ms_per_call_fp16": 69.0,
+   "court_ms_per_call_fp32": 178.6,
+   "ball_ms_per_frame_fp16": 14.08,
+   "ball_ms_per_frame_fp32": 22.45
+  },
+  "wimbledon_grass": {
+   "same_shots": true,
+   "kmh_fp16": [
+    85.6,
+    261.8
+   ],
+   "kmh_fp32": [
+    85.6,
+    264.3
+   ],
+   "abs_diff_kmh": [
+    0.0,
+    2.5
+   ],
+   "analysis_fps_fp16": 40.7,
+   "analysis_fps_fp32": 22.0,
+   "court_ms_per_call_fp16": 68.8,
+   "court_ms_per_call_fp32": 171.8,
+   "ball_ms_per_frame_fp16": 14.57,
+   "ball_ms_per_frame_fp32": 22.41
+  },
+  "wimbledon_grass2": {
+   "same_shots": true,
+   "kmh_fp16": [
+    260.9,
+    85.7,
+    126.3,
+    133.1,
+    196.4
+   ],
+   "kmh_fp32": [
+    261.0,
+    85.7,
+    126.3,
+    133.1,
+    197.4
+   ],
+   "abs_diff_kmh": [
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "analysis_fps_fp16": 35.9,
+   "analysis_fps_fp32": 21.0,
+   "court_ms_per_call_fp16": 83.5,
+   "court_ms_per_call_fp32": 184.1,
+   "ball_ms_per_frame_fp16": 15.31,
+   "ball_ms_per_frame_fp32": 22.11
+  }
+ },
+ "n_shots": 29,
+ "max_abs_diff_kmh": 3.4
+}

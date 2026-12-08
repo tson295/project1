@@ -13,7 +13,7 @@ import numpy as np
 import torch
 
 from .ball import WORK_H, WORK_W
-from .model import load_tracknet
+from .model import fast, load_tracknet
 
 # ---- Sân chuẩn, đơn vị mét. Gốc toạ độ: góc trái đường biên cuối phía XA camera.
 # x: chiều ngang sân (0 -> 10.97), y: chiều dọc (0 -> 23.77)
@@ -113,7 +113,9 @@ class CourtDetector:
     def detect(self, frame_work: np.ndarray) -> Court | None:
         img = cv2.resize(frame_work, (NET_W, NET_H)).astype(np.float32) / 255.0
         x = torch.from_numpy(np.transpose(img, (2, 0, 1)))[None].to(self.device)
-        heat = torch.sigmoid(self.model(x)[0]).cpu().numpy()
+        with fast(self.device):
+            out = self.model(x)
+        heat = torch.sigmoid(out[0].float()).cpu().numpy()
         sx, sy = WORK_W / NET_W, WORK_H / NET_H
 
         pts: list = []

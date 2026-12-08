@@ -1,0 +1,311 @@
+{
+ "model": "wasb",
+ "ok_px": 10,
+ "test": {
+  "counts": {
+   "có bóng": 5445,
+   "có bóng, đúng chỗ": 5019,
+   "có bóng, model NaN": 384,
+   "chưa chấm (cuối clip)": 35,
+   "có bóng, sai chỗ": 42,
+   "không có bóng": 195,
+   "không có bóng, model NaN": 183,
+   "lỗ đúng (bóng thật sự không có)": 10,
+   "không có bóng, báo bóng ma": 12
+  },
+  "miss_rate": 7.1,
+  "wrong_rate": 0.8,
+  "nan_by_zone": {
+   "sát chạm vợt": {
+    "frames": 1447,
+    "nan": 209,
+    "nan_pct": 14.4,
+    "share_of_all_nan": 54.4
+   },
+   "sát nảy": {
+    "frames": 1558,
+    "nan": 59,
+    "nan_pct": 3.8,
+    "share_of_all_nan": 15.4
+   },
+   "giữa đường bay": {
+    "frames": 2440,
+    "nan": 116,
+    "nan_pct": 4.8,
+    "share_of_all_nan": 30.2
+   }
+  },
+  "gaps": {
+   "1": {
+    "lỗ": 43,
+    "frame": 43
+   },
+   "2": {
+    "lỗ": 14,
+    "frame": 28
+   },
+   "3": {
+    "lỗ": 34,
+    "frame": 102
+   },
+   "4-6": {
+    "lỗ": 23,
+    "frame": 116
+   },
+   "7-15": {
+    "lỗ": 8,
+    "frame": 77
+   },
+   ">=16": {
+    "lỗ": 2,
+    "frame": 42
+   }
+  },
+  "fill": {
+   "đoán tiếp": {
+    "1": {
+     "n": 43,
+     "lap_duoc": 43,
+     "median_px": 8.9,
+     "duoi_10px": 53.5,
+     "duoi_20px": 67.4
+    },
+    "2": {
+     "n": 27,
+     "lap_duoc": 27,
+     "median_px": 8.7,
+     "duoi_10px": 55.6,
+     "duoi_20px": 74.1
+    },
+    "3": {
+     "n": 101,
+     "lap_duoc": 98,
+     "median_px": 6.0,
+     "duoi_10px": 66.3,
+     "duoi_20px": 84.7
+    },
+    "4-6": {
+     "n": 113,
+     "lap_duoc": 113,
+     "median_px": 12.3,
+     "duoi_10px": 45.1,
+     "duoi_20px": 68.1
+    },
+    "7-15": {
+     "n": 75,
+     "lap_duoc": 75,
+     "median_px": 26.1,
+     "duoi_10px": 21.3,
+     "duoi_20px": 40.0
+    },
+    ">=16": {
+     "n": 25,
+     "lap_duoc": 25,
+     "median_px": 28.8,
+     "duoi_10px": 32.0,
+     "duoi_20px": 44.0
+    }
+   },
+   "chờ rồi nối": {
+    "1": {
+     "n": 43,
+     "lap_duoc": 42,
+     "median_px": 4.3,
+     "duoi_10px": 78.6,
+     "duoi_20px": 88.1
+    },
+    "2": {
+     "n": 27,
+     "lap_duoc": 26,
+     "median_px": 4.5,
+     "duoi_10px": 69.2,
+     "duoi_20px": 80.8
+    },
+    "3": {
+     "n": 101,
+     "lap_duoc": 95,
+     "median_px": 2.5,
+     "duoi_10px": 85.3,
+     "duoi_20px": 91.6
+    },
+    "4-6": {
+     "n": 113,
+     "lap_duoc": 113,
+     "median_px": 3.7,
+     "duoi_10px": 78.8,
+     "duoi_20px": 89.4
+    },
+    "7-15": {
+     "n": 75,
+     "lap_duoc": 75,
+     "median_px": 12.2,
+     "duoi_10px": 42.7,
+     "duoi_20px": 56.0
+    },
+    ">=16": {
+     "n": 25,
+     "lap_duoc": 21,
+     "median_px": 46.3,
+     "duoi_10px": 4.8,
+     "duoi_20px": 19.0
+    }
+   }
+  },
+  "fill_by_event": {
+   "đoán tiếp": {
+    "lỗ có chạm vợt/nảy": {
+     "n": 199,
+     "lap_duoc": 199,
+     "median_px": 23.2,
+     "duoi_10px": 27.6,
+     "duoi_20px": 44.2
+    },
+    "lỗ giữa đường bay": {
+     "n": 182,
+     "lap_duoc": 182,
+     "median_px": 6.2,
+     "duoi_10px": 67.6,
+     "duoi_20px": 89.0
+    }
+   },
+   "chờ rồi nối": {
+    "lỗ có chạm vợt/nảy": {
+     "n": 199,
+     "lap_duoc": 199,
+     "median_px": 12.7,
+     "duoi_10px": 43.2,
+     "duoi_20px": 61.3
+    },
+    "lỗ giữa đường bay": {
+     "n": 173,
+     "lap_duoc": 173,
+     "median_px": 2.8,
+     "duoi_10px": 97.1,
+     "duoi_20px": 98.3
+    }
+   }
+  },
+  "events": {
+   "chạm vợt": {
+    "NaN": 35,
+    "NaN trong ±3 frame": 171,
+    "frame trong ±3": 993,
+    "đúng": 100,
+    "sai": 7
+   },
+   "nảy": {
+    "đúng": 144,
+    "NaN trong ±3 frame": 40,
+    "frame trong ±3": 1049,
+    "NaN": 7
+   }
+  }
+ },
+ "real": {
+  "wimbledon_grass": {
+   "fps": 25,
+   "frames": 498,
+   "nan_pct": 30.9,
+   "nan_frames_by_gap_len": {
+    "<=0.1s": 7,
+    "0.1-0.2s": 12,
+    "0.2-0.5s": 25,
+    ">0.5s": 110
+   },
+   "nan_fillable_pct": 10.4,
+   "nan_after_fill_pct": 27.7,
+   "static_pct_of_detections": 32.6,
+   "static_spots": [
+    {
+     "xy": [
+      40,
+      40
+     ],
+     "frames": 112
+    }
+   ],
+   "jumps": 0
+  },
+  "barcelona_clay": {
+   "fps": 30,
+   "frames": 600,
+   "nan_pct": 27.7,
+   "nan_frames_by_gap_len": {
+    "<=0.1s": 50,
+    "0.1-0.2s": 52,
+    "0.2-0.5s": 64,
+    ">0.5s": 0
+   },
+   "nan_fillable_pct": 48.2,
+   "nan_after_fill_pct": 14.3,
+   "static_pct_of_detections": 0.0,
+   "static_spots": [],
+   "jumps": 3
+  },
+  "usopen_hard": {
+   "fps": 30,
+   "frames": 597,
+   "nan_pct": 52.3,
+   "nan_frames_by_gap_len": {
+    "<=0.1s": 48,
+    "0.1-0.2s": 33,
+    "0.2-0.5s": 86,
+    ">0.5s": 145
+   },
+   "nan_fillable_pct": 24.7,
+   "nan_after_fill_pct": 39.4,
+   "static_pct_of_detections": 0.0,
+   "static_spots": [],
+   "jumps": 1
+  },
+  "wimbledon_grass2": {
+   "fps": 25,
+   "frames": 498,
+   "nan_pct": 23.3,
+   "nan_frames_by_gap_len": {
+    "<=0.1s": 19,
+    "0.1-0.2s": 19,
+    "0.2-0.5s": 22,
+    ">0.5s": 56
+   },
+   "nan_fillable_pct": 13.8,
+   "nan_after_fill_pct": 20.1,
+   "static_pct_of_detections": 0.0,
+   "static_spots": [],
+   "jumps": 8
+  },
+  "challenger_clay": {
+   "fps": 30,
+   "frames": 600,
+   "nan_pct": 6.8,
+   "nan_frames_by_gap_len": {
+    "<=0.1s": 12,
+    "0.1-0.2s": 10,
+    "0.2-0.5s": 19,
+    ">0.5s": 0
+   },
+   "nan_fillable_pct": 53.7,
+   "nan_after_fill_pct": 3.2,
+   "static_pct_of_detections": 0.0,
+   "static_spots": [],
+   "jumps": 0
+  },
+  "sample": {
+   "fps": 30,
+   "frames": 213,
+   "nan_pct": 5.6,
+   "nan_frames_by_gap_len": {
+    "<=0.1s": 3,
+    "0.1-0.2s": 0,
+    "0.2-0.5s": 9,
+    ">0.5s": 0
+   },
+   "nan_fillable_pct": 25.0,
+   "nan_after_fill_pct": 4.2,
+   "static_pct_of_detections": 0.0,
+   "static_spots": [],
+   "jumps": 1
+  }
+ },
+ "note": "Sinh bởi scripts/gap_report.py. test = game8-10 (có đáp án); real = 5 video + sample (không đáp án). OK = lệch < 10 px. Vùng sát chạm vợt/nảy = ±5 frame."
+}

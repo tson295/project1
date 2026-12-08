@@ -1,0 +1,3945 @@
+{
+ "note": "Chạy online trên Kaggle T4 (16-bit), 08/12/2026, scripts/kaggle_run.py. wasb = pipeline đang dùng; v1 = TrackNet v1 (mốc so sánh, không ghi video).",
+ "videos": {
+  "sample": {
+   "wasb": {
+    "fps": 30.0,
+    "n_frames": 214,
+    "court_pct": 100.0,
+    "ball_pct": 94.4,
+    "hits": [
+     {
+      "frame": 10,
+      "known_at": 26,
+      "hitter_found": true,
+      "hitter_m": [
+       2.93,
+       25.69
+      ]
+     },
+     {
+      "frame": 56,
+      "known_at": 71,
+      "hitter_found": true,
+      "hitter_m": [
+       6.55,
+       -1.0
+      ]
+     },
+     {
+      "frame": 94,
+      "known_at": 110,
+      "hitter_found": true,
+      "hitter_m": [
+       3.27,
+       26.33
+      ]
+     },
+     {
+      "frame": 129,
+      "known_at": 149,
+      "hitter_found": true,
+      "hitter_m": [
+       2.85,
+       -2.18
+      ]
+     },
+     {
+      "frame": 182,
+      "known_at": 197,
+      "hitter_found": true,
+      "hitter_m": [
+       7.67,
+       23.87
+      ]
+     }
+    ],
+    "bounces": [
+     {
+      "frame": 2,
+      "known_at": 14
+     },
+     {
+      "frame": 47,
+      "known_at": 59
+     },
+     {
+      "frame": 81,
+      "known_at": 92
+     },
+     {
+      "frame": 118,
+      "known_at": 131
+     },
+     {
+      "frame": 203,
+      "known_at": 213
+     }
+    ],
+    "shots": [
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 10,
+      "to_frame": 47,
+      "hit_m": [
+       2.932995319366455,
+       25.689668655395508
+      ],
+      "to_m": [
+       5.37089204788208,
+       1.3605772256851196
+      ],
+      "hit_px": [
+       445.737060546875,
+       620.30615234375
+      ],
+      "to_px": [
+       630.4725056985137,
+       215.45646605466067
+      ],
+      "dist_m": 24.45,
+      "time_s": 1.233,
+      "avg_kmh": 71.4,
+      "launch_kmh": 92.3,
+      "hitter_found": true,
+      "known_at": 59
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 56,
+      "to_frame": 81,
+      "hit_m": [
+       6.551492214202881,
+       -0.9992088079452515
+      ],
+      "to_m": [
+       3.0983593463897705,
+       20.150388717651367
+      ],
+      "hit_px": [
+       683.6494750976562,
+       192.010498046875
+      ],
+      "to_px": [
+       479.62621690060746,
+       489.42892657360454
+      ],
+      "dist_m": 21.43,
+      "time_s": 0.833,
+      "avg_kmh": 92.6,
+      "launch_kmh": 115.8,
+      "hitter_found": true,
+      "known_at": 95
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 94,
+      "to_frame": 118,
+      "hit_m": [
+       3.2655396461486816,
+       26.33195686340332
+      ],
+      "to_m": [
+       1.7891546487808228,
+       2.951037645339966
+      ],
+      "hit_px": [
+       468.87261962890625,
+       639.184326171875
+      ],
+      "to_px": [
+       458.40575919021717,
+       233.0779530377368
+      ],
+      "dist_m": 23.43,
+      "time_s": 0.8,
+      "avg_kmh": 105.4,
+      "launch_kmh": 134.8,
+      "hitter_found": true,
+      "known_at": 131
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 182,
+      "to_frame": 203,
+      "hit_m": [
+       7.67208194732666,
+       23.86690330505371
+      ],
+      "to_m": [
+       8.953117370605469,
+       3.22283935546875
+      ],
+      "hit_px": [
+       801.0925903320312,
+       573.7874145507812
+      ],
+      "to_px": [
+       803.7183444231794,
+       235.24179623690284
+      ],
+      "dist_m": 20.68,
+      "time_s": 0.7,
+      "avg_kmh": 106.4,
+      "launch_kmh": 132.0,
+      "hitter_found": true,
+      "known_at": 213
+     }
+    ],
+    "skipped_pairs": {
+     "khong_thay_nguoi_danh": 0,
+     "nay_ngoai_san": 0,
+     "nay_cung_phia": 0,
+     "vo_le_khong_tin": 1,
+     "loc_vat_ly": 0
+    },
+    "timing": {
+     "ms_per_frame": {
+      "cut": 0.27,
+      "court": 8.82,
+      "ball": 15.78,
+      "events": 1.21,
+      "yolo": 0.73,
+      "read_video": 6.67,
+      "render": 13.44
+     },
+     "ms_per_call": {
+      "court": 78.7,
+      "yolo": 31.4
+     },
+     "calls": {
+      "court": 24,
+      "yolo": 5
+     },
+     "analysis_fps": 37.3,
+     "delay_frames": 9,
+     "delay_s": 0.3,
+     "static_candidates_removed": 0,
+     "device": "cuda",
+     "fp16": true,
+     "end_to_end_fps": 21.0
+    },
+    "latency": {
+     "hien_thi_s": 0.3,
+     "cham_vot": {
+      "n": 5,
+      "median_s": 0.53,
+      "max_s": 0.67
+     },
+     "nay": {
+      "n": 5,
+      "median_s": 0.4,
+      "max_s": 0.43
+     },
+     "toc_do_sau_diem_cuoi": {
+      "n": 4,
+      "median_s": 0.42,
+      "max_s": 0.47
+     }
+    }
+   },
+   "v1": {
+    "fps": 30.0,
+    "n_frames": 214,
+    "court_pct": 100.0,
+    "ball_pct": 93.5,
+    "hits": [
+     {
+      "frame": 10,
+      "known_at": 24,
+      "hitter_found": true,
+      "hitter_m": [
+       2.93,
+       25.69
+      ]
+     },
+     {
+      "frame": 56,
+      "known_at": 70,
+      "hitter_found": true,
+      "hitter_m": [
+       6.55,
+       -1.0
+      ]
+     },
+     {
+      "frame": 94,
+      "known_at": 108,
+      "hitter_found": true,
+      "hitter_m": [
+       3.27,
+       26.33
+      ]
+     },
+     {
+      "frame": 129,
+      "known_at": 148,
+      "hitter_found": true,
+      "hitter_m": [
+       2.85,
+       -2.18
+      ]
+     },
+     {
+      "frame": 182,
+      "known_at": 196,
+      "hitter_found": true,
+      "hitter_m": [
+       7.67,
+       23.87
+      ]
+     }
+    ],
+    "bounces": [
+     {
+      "frame": 47,
+      "known_at": 58
+     },
+     {
+      "frame": 81,
+      "known_at": 92
+     },
+     {
+      "frame": 118,
+      "known_at": 129
+     },
+     {
+      "frame": 168,
+      "known_at": 179
+     },
+     {
+      "frame": 203,
+      "known_at": 213
+     }
+    ],
+    "shots": [
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 10,
+      "to_frame": 47,
+      "hit_m": [
+       2.932995319366455,
+       25.689668655395508
+      ],
+      "to_m": [
+       5.382206916809082,
+       1.3160709142684937
+      ],
+      "hit_px": [
+       445.737060546875,
+       620.30615234375
+      ],
+      "to_px": [
+       631.0,
+       215.0
+      ],
+      "dist_m": 24.5,
+      "time_s": 1.233,
+      "avg_kmh": 71.5,
+      "launch_kmh": 92.5,
+      "hitter_found": true,
+      "known_at": 58
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 56,
+      "to_frame": 81,
+      "hit_m": [
+       6.551492214202881,
+       -0.9992088079452515
+      ],
+      "to_m": [
+       3.084188222885132,
+       20.153675079345703
+      ],
+      "hit_px": [
+       683.6494750976562,
+       192.010498046875
+      ],
+      "to_px": [
+       478.6666666666667,
+       489.5
+      ],
+      "dist_m": 21.44,
+      "time_s": 0.833,
+      "avg_kmh": 92.6,
+      "launch_kmh": 115.8,
+      "hitter_found": true,
+      "known_at": 95
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 94,
+      "to_frame": 118,
+      "hit_m": [
+       3.2655396461486816,
+       26.33195686340332
+      ],
+      "to_m": [
+       1.8118432760238647,
+       3.1293275356292725
+      ],
+      "hit_px": [
+       468.87261962890625,
+       639.184326171875
+      ],
+      "to_px": [
+       459.0,
+       235.0
+      ],
+      "dist_m": 23.25,
+      "time_s": 0.8,
+      "avg_kmh": 104.6,
+      "launch_kmh": 133.5,
+      "hitter_found": true,
+      "known_at": 129
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 129,
+      "to_frame": 168,
+      "hit_m": [
+       2.8467941284179688,
+       -2.179382801055908
+      ],
+      "to_m": [
+       7.5900068283081055,
+       18.585351943969727
+      ],
+      "hit_px": [
+       518.4112548828125,
+       182.12225341796875
+      ],
+      "to_px": [
+       774.3333333333334,
+       457.6666666666667
+      ],
+      "dist_m": 21.3,
+      "time_s": 1.3,
+      "avg_kmh": 59.0,
+      "launch_kmh": 73.7,
+      "hitter_found": true,
+      "known_at": 179
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 182,
+      "to_frame": 203,
+      "hit_m": [
+       7.67208194732666,
+       23.86690330505371
+      ],
+      "to_m": [
+       8.939563751220703,
+       3.200390338897705
+      ],
+      "hit_px": [
+       801.0925903320312,
+       573.7874145507812
+      ],
+      "to_px": [
+       803.0,
+       235.0
+      ],
+      "dist_m": 20.71,
+      "time_s": 0.7,
+      "avg_kmh": 106.5,
+      "launch_kmh": 132.2,
+      "hitter_found": true,
+      "known_at": 213
+     }
+    ],
+    "skipped_pairs": {
+     "khong_thay_nguoi_danh": 0,
+     "nay_ngoai_san": 0,
+     "nay_cung_phia": 0,
+     "vo_le_khong_tin": 0,
+     "loc_vat_ly": 0
+    },
+    "timing": {
+     "ms_per_frame": {
+      "cut": 0.25,
+      "court": 7.26,
+      "ball": 43.92,
+      "events": 1.21,
+      "yolo": 0.57,
+      "read_video": 6.21,
+      "render": 8.0
+     },
+     "ms_per_call": {
+      "court": 64.7,
+      "yolo": 24.4
+     },
+     "calls": {
+      "court": 24,
+      "yolo": 5
+     },
+     "analysis_fps": 18.8,
+     "delay_frames": 7,
+     "delay_s": 0.233,
+     "static_candidates_removed": 0,
+     "device": "cuda",
+     "fp16": true,
+     "end_to_end_fps": 14.7
+    },
+    "latency": {
+     "hien_thi_s": 0.23,
+     "cham_vot": {
+      "n": 5,
+      "median_s": 0.47,
+      "max_s": 0.63
+     },
+     "nay": {
+      "n": 5,
+      "median_s": 0.37,
+      "max_s": 0.37
+     },
+     "toc_do_sau_diem_cuoi": {
+      "n": 5,
+      "median_s": 0.37,
+      "max_s": 0.47
+     }
+    }
+   }
+  },
+  "barcelona_clay": {
+   "wasb": {
+    "fps": 30.0,
+    "n_frames": 600,
+    "court_pct": 100.0,
+    "ball_pct": 73.7,
+    "hits": [
+     {
+      "frame": 17,
+      "known_at": 32,
+      "hitter_found": true,
+      "hitter_m": [
+       -0.39,
+       28.03
+      ]
+     },
+     {
+      "frame": 38,
+      "known_at": 53,
+      "hitter_found": true,
+      "hitter_m": [
+       6.28,
+       0.79
+      ]
+     },
+     {
+      "frame": 51,
+      "known_at": 65,
+      "hitter_found": true,
+      "hitter_m": [
+       -1.27,
+       27.66
+      ]
+     },
+     {
+      "frame": 62,
+      "known_at": 77,
+      "hitter_found": false,
+      "hitter_m": [
+       3.75,
+       20.74
+      ]
+     },
+     {
+      "frame": 75,
+      "known_at": 89,
+      "hitter_found": true,
+      "hitter_m": [
+       6.86,
+       1.58
+      ]
+     },
+     {
+      "frame": 99,
+      "known_at": 113,
+      "hitter_found": true,
+      "hitter_m": [
+       5.78,
+       28.16
+      ]
+     },
+     {
+      "frame": 150,
+      "known_at": 164,
+      "hitter_found": true,
+      "hitter_m": [
+       3.65,
+       -1.48
+      ]
+     },
+     {
+      "frame": 183,
+      "known_at": 197,
+      "hitter_found": true,
+      "hitter_m": [
+       2.35,
+       25.2
+      ]
+     },
+     {
+      "frame": 201,
+      "known_at": 215,
+      "hitter_found": true,
+      "hitter_m": [
+       1.76,
+       24.23
+      ]
+     },
+     {
+      "frame": 225,
+      "known_at": 239,
+      "hitter_found": true,
+      "hitter_m": [
+       10.02,
+       -2.21
+      ]
+     },
+     {
+      "frame": 267,
+      "known_at": 281,
+      "hitter_found": true,
+      "hitter_m": [
+       2.39,
+       23.49
+      ]
+     },
+     {
+      "frame": 279,
+      "known_at": 299,
+      "hitter_found": true,
+      "hitter_m": [
+       6.81,
+       -1.44
+      ]
+     },
+     {
+      "frame": 293,
+      "known_at": 308,
+      "hitter_found": false,
+      "hitter_m": [
+       0.66,
+       22.31
+      ]
+     },
+     {
+      "frame": 344,
+      "known_at": 371,
+      "hitter_found": true,
+      "hitter_m": [
+       7.4,
+       18.27
+      ]
+     },
+     {
+      "frame": 363,
+      "known_at": 377,
+      "hitter_found": true,
+      "hitter_m": [
+       6.43,
+       24.38
+      ]
+     },
+     {
+      "frame": 386,
+      "known_at": 401,
+      "hitter_found": false,
+      "hitter_m": [
+       8.46,
+       1.82
+      ]
+     },
+     {
+      "frame": 398,
+      "known_at": 413,
+      "hitter_found": true,
+      "hitter_m": [
+       6.64,
+       23.17
+      ]
+     },
+     {
+      "frame": 434,
+      "known_at": 458,
+      "hitter_found": true,
+      "hitter_m": [
+       -0.51,
+       -3.01
+      ]
+     },
+     {
+      "frame": 474,
+      "known_at": 488,
+      "hitter_found": true,
+      "hitter_m": [
+       6.17,
+       25.71
+      ]
+     },
+     {
+      "frame": 495,
+      "known_at": 512,
+      "hitter_found": true,
+      "hitter_m": [
+       3.27,
+       -2.47
+      ]
+     },
+     {
+      "frame": 524,
+      "known_at": 539,
+      "hitter_found": true,
+      "hitter_m": [
+       1.54,
+       -2.72
+      ]
+     },
+     {
+      "frame": 561,
+      "known_at": 575,
+      "hitter_found": true,
+      "hitter_m": [
+       8.37,
+       24.93
+      ]
+     }
+    ],
+    "bounces": [
+     {
+      "frame": 3,
+      "known_at": 14
+     },
+     {
+      "frame": 8,
+      "known_at": 20
+     },
+     {
+      "frame": 25,
+      "known_at": 38
+     },
+     {
+      "frame": 137,
+      "known_at": 149
+     },
+     {
+      "frame": 167,
+      "known_at": 179
+     },
+     {
+      "frame": 206,
+      "known_at": 218
+     },
+     {
+      "frame": 246,
+      "known_at": 257
+     },
+     {
+      "frame": 415,
+      "known_at": 428
+     },
+     {
+      "frame": 467,
+      "known_at": 479
+     },
+     {
+      "frame": 508,
+      "known_at": 521
+     },
+     {
+      "frame": 548,
+      "known_at": 560
+     },
+     {
+      "frame": 583,
+      "known_at": 596
+     }
+    ],
+    "shots": [
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 150,
+      "to_frame": 167,
+      "hit_m": [
+       3.6513185501098633,
+       -1.4785548448562622
+      ],
+      "to_m": [
+       2.195690393447876,
+       18.18857192993164
+      ],
+      "hit_px": [
+       579.982421875,
+       107.82745361328125
+      ],
+      "to_px": [
+       433.1415967798229,
+       302.56814288452944
+      ],
+      "dist_m": 19.72,
+      "time_s": 0.567,
+      "avg_kmh": 125.3,
+      "launch_kmh": 153.9,
+      "hitter_found": true,
+      "known_at": 179
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 225,
+      "to_frame": 246,
+      "hit_m": [
+       10.021828651428223,
+       -2.213590145111084
+      ],
+      "to_m": [
+       3.358354330062866,
+       17.442363739013672
+      ],
+      "hit_px": [
+       785.7423706054688,
+       119.82633972167969
+      ],
+      "to_px": [
+       489.1194713135105,
+       330.0080926156446
+      ],
+      "dist_m": 20.75,
+      "time_s": 0.7,
+      "avg_kmh": 106.7,
+      "launch_kmh": 132.5,
+      "hitter_found": true,
+      "known_at": 269
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 398,
+      "to_frame": 415,
+      "hit_m": [
+       6.642763614654541,
+       23.170148849487305
+      ],
+      "to_m": [
+       1.6607837677001953,
+       6.534754276275635
+      ],
+      "hit_px": [
+       758.76318359375,
+       557.5927734375
+      ],
+      "to_px": [
+       451.08856726735127,
+       212.19524820239414
+      ],
+      "dist_m": 17.37,
+      "time_s": 0.567,
+      "avg_kmh": 110.3,
+      "launch_kmh": 132.1,
+      "hitter_found": true,
+      "known_at": 428
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 434,
+      "to_frame": 467,
+      "hit_m": [
+       -0.5122724771499634,
+       -3.012213706970215
+      ],
+      "to_m": [
+       6.249214172363281,
+       22.06476402282715
+      ],
+      "hit_px": [
+       409.680419921875,
+       143.01136779785156
+      ],
+      "to_px": [
+       714.9590691859765,
+       510.8699098575322
+      ],
+      "dist_m": 25.97,
+      "time_s": 1.1,
+      "avg_kmh": 85.0,
+      "launch_kmh": 111.7,
+      "hitter_found": true,
+      "known_at": 479
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 524,
+      "to_frame": 548,
+      "hit_m": [
+       1.5435580015182495,
+       -2.724270820617676
+      ],
+      "to_m": [
+       7.60603666305542,
+       18.11288070678711
+      ],
+      "hit_px": [
+       486.81732177734375,
+       144.6575469970703
+      ],
+      "to_px": [
+       800.056906246454,
+       391.9299649496953
+      ],
+      "dist_m": 21.7,
+      "time_s": 0.8,
+      "avg_kmh": 97.7,
+      "launch_kmh": 122.5,
+      "hitter_found": true,
+      "known_at": 560
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 561,
+      "to_frame": 583,
+      "hit_m": [
+       8.369633674621582,
+       24.92759132385254
+      ],
+      "to_m": [
+       3.3332200050354004,
+       6.7264933586120605
+      ],
+      "hit_px": [
+       979.8858642578125,
+       648.0455322265625
+      ],
+      "to_px": [
+       529.6000004300772,
+       215.2028222354713
+      ],
+      "dist_m": 18.89,
+      "time_s": 0.733,
+      "avg_kmh": 92.7,
+      "launch_kmh": 112.8,
+      "hitter_found": true,
+      "known_at": 596
+     }
+    ],
+    "skipped_pairs": {
+     "khong_thay_nguoi_danh": 0,
+     "nay_ngoai_san": 2,
+     "nay_cung_phia": 1,
+     "vo_le_khong_tin": 12,
+     "loc_vat_ly": 1
+    },
+    "timing": {
+     "ms_per_frame": {
+      "cut": 0.29,
+      "court": 8.46,
+      "ball": 15.72,
+      "events": 1.21,
+      "yolo": 0.99,
+      "read_video": 2.19,
+      "render": 17.4
+     },
+     "ms_per_call": {
+      "court": 75.8,
+      "yolo": 27.0
+     },
+     "calls": {
+      "court": 67,
+      "yolo": 22
+     },
+     "analysis_fps": 37.5,
+     "delay_frames": 9,
+     "delay_s": 0.3,
+     "static_candidates_removed": 0,
+     "device": "cuda",
+     "fp16": true,
+     "end_to_end_fps": 21.3
+    },
+    "latency": {
+     "hien_thi_s": 0.3,
+     "cham_vot": {
+      "n": 22,
+      "median_s": 0.48,
+      "max_s": 0.9
+     },
+     "nay": {
+      "n": 12,
+      "median_s": 0.4,
+      "max_s": 0.43
+     },
+     "toc_do_sau_diem_cuoi": {
+      "n": 6,
+      "median_s": 0.42,
+      "max_s": 0.77
+     }
+    }
+   },
+   "v1": {
+    "fps": 30.0,
+    "n_frames": 600,
+    "court_pct": 100.0,
+    "ball_pct": 48.0,
+    "hits": [
+     {
+      "frame": 38,
+      "known_at": 84,
+      "hitter_found": true,
+      "hitter_m": [
+       6.28,
+       0.79
+      ]
+     },
+     {
+      "frame": 102,
+      "known_at": 116,
+      "hitter_found": true,
+      "hitter_m": [
+       0.47,
+       29.46
+      ]
+     },
+     {
+      "frame": 141,
+      "known_at": 160,
+      "hitter_found": true,
+      "hitter_m": [
+       3.91,
+       -1.16
+      ]
+     },
+     {
+      "frame": 182,
+      "known_at": 204,
+      "hitter_found": true,
+      "hitter_m": [
+       2.31,
+       25.46
+      ]
+     },
+     {
+      "frame": 224,
+      "known_at": 242,
+      "hitter_found": true,
+      "hitter_m": [
+       9.93,
+       -1.82
+      ]
+     },
+     {
+      "frame": 280,
+      "known_at": 298,
+      "hitter_found": true,
+      "hitter_m": [
+       6.72,
+       -1.44
+      ]
+     },
+     {
+      "frame": 291,
+      "known_at": 310,
+      "hitter_found": true,
+      "hitter_m": [
+       6.28,
+       0.43
+      ]
+     },
+     {
+      "frame": 346,
+      "known_at": 373,
+      "hitter_found": true,
+      "hitter_m": [
+       7.38,
+       18.65
+      ]
+     },
+     {
+      "frame": 366,
+      "known_at": 380,
+      "hitter_found": true,
+      "hitter_m": [
+       6.42,
+       24.38
+      ]
+     },
+     {
+      "frame": 387,
+      "known_at": 401,
+      "hitter_found": false,
+      "hitter_m": [
+       8.36,
+       2.18
+      ]
+     },
+     {
+      "frame": 397,
+      "known_at": 411,
+      "hitter_found": true,
+      "hitter_m": [
+       6.57,
+       23.36
+      ]
+     },
+     {
+      "frame": 433,
+      "known_at": 456,
+      "hitter_found": true,
+      "hitter_m": [
+       -0.51,
+       -3.09
+      ]
+     },
+     {
+      "frame": 474,
+      "known_at": 488,
+      "hitter_found": true,
+      "hitter_m": [
+       6.17,
+       25.71
+      ]
+     },
+     {
+      "frame": 497,
+      "known_at": 511,
+      "hitter_found": true,
+      "hitter_m": [
+       3.25,
+       -2.72
+      ]
+     },
+     {
+      "frame": 523,
+      "known_at": 539,
+      "hitter_found": true,
+      "hitter_m": [
+       1.63,
+       -2.71
+      ]
+     },
+     {
+      "frame": 561,
+      "known_at": 575,
+      "hitter_found": true,
+      "hitter_m": [
+       8.37,
+       24.93
+      ]
+     }
+    ],
+    "bounces": [
+     {
+      "frame": 206,
+      "known_at": 217
+     },
+     {
+      "frame": 245,
+      "known_at": 256
+     },
+     {
+      "frame": 258,
+      "known_at": 269
+     },
+     {
+      "frame": 414,
+      "known_at": 425
+     },
+     {
+      "frame": 467,
+      "known_at": 478
+     },
+     {
+      "frame": 508,
+      "known_at": 519
+     },
+     {
+      "frame": 548,
+      "known_at": 559
+     },
+     {
+      "frame": 583,
+      "known_at": 594
+     }
+    ],
+    "shots": [
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 182,
+      "to_frame": 206,
+      "hit_m": [
+       2.3091185092926025,
+       25.461713790893555
+      ],
+      "to_m": [
+       8.509209632873535,
+       2.4198691844940186
+      ],
+      "hit_px": [
+       315.01019287109375,
+       537.4754638671875
+      ],
+      "to_px": [
+       745.4666666666667,
+       142.53333333333333
+      ],
+      "dist_m": 23.86,
+      "time_s": 0.8,
+      "avg_kmh": 107.4,
+      "launch_kmh": 137.9,
+      "hitter_found": true,
+      "known_at": 217
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 224,
+      "to_frame": 245,
+      "hit_m": [
+       9.930370330810547,
+       -1.8213844299316406
+      ],
+      "to_m": [
+       3.58184552192688,
+       17.148418426513672
+      ],
+      "hit_px": [
+       781.82470703125,
+       119.41780090332031
+      ],
+      "to_px": [
+       505.8,
+       324.2
+      ],
+      "dist_m": 20.0,
+      "time_s": 0.7,
+      "avg_kmh": 102.9,
+      "launch_kmh": 126.7,
+      "hitter_found": true,
+      "known_at": 256
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 397,
+      "to_frame": 414,
+      "hit_m": [
+       6.5650715827941895,
+       23.355804443359375
+      ],
+      "to_m": [
+       1.886313796043396,
+       6.600215435028076
+      ],
+      "hit_px": [
+       752.187255859375,
+       565.9242553710938
+      ],
+      "to_px": [
+       461.73333333333335,
+       212.93333333333334
+      ],
+      "dist_m": 17.4,
+      "time_s": 0.567,
+      "avg_kmh": 110.5,
+      "launch_kmh": 132.4,
+      "hitter_found": true,
+      "known_at": 425
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 433,
+      "to_frame": 467,
+      "hit_m": [
+       -0.5100914835929871,
+       -3.08681583404541
+      ],
+      "to_m": [
+       6.298070907592773,
+       21.171005249023438
+      ],
+      "hit_px": [
+       410.16937255859375,
+       142.59722900390625
+      ],
+      "to_px": [
+       714.9642857142858,
+       478.70238095238096
+      ],
+      "dist_m": 25.2,
+      "time_s": 1.133,
+      "avg_kmh": 80.0,
+      "launch_kmh": 104.3,
+      "hitter_found": true,
+      "known_at": 478
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 523,
+      "to_frame": 548,
+      "hit_m": [
+       1.625626802444458,
+       -2.7090556621551514
+      ],
+      "to_m": [
+       7.609349250793457,
+       18.166156768798828
+      ],
+      "hit_px": [
+       489.834716796875,
+       144.77452087402344
+      ],
+      "to_px": [
+       800.7692307692307,
+       393.2307692307692
+      ],
+      "dist_m": 21.72,
+      "time_s": 0.833,
+      "avg_kmh": 93.8,
+      "launch_kmh": 117.7,
+      "hitter_found": true,
+      "known_at": 559
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 561,
+      "to_frame": 583,
+      "hit_m": [
+       8.369633674621582,
+       24.92759132385254
+      ],
+      "to_m": [
+       3.3773183822631836,
+       6.8853759765625
+      ],
+      "hit_px": [
+       979.8858642578125,
+       648.0455322265625
+      ],
+      "to_px": [
+       531.2307692307693,
+       216.76923076923077
+      ],
+      "dist_m": 18.72,
+      "time_s": 0.733,
+      "avg_kmh": 91.9,
+      "launch_kmh": 111.6,
+      "hitter_found": true,
+      "known_at": 594
+     }
+    ],
+    "skipped_pairs": {
+     "khong_thay_nguoi_danh": 0,
+     "nay_ngoai_san": 0,
+     "nay_cung_phia": 1,
+     "vo_le_khong_tin": 9,
+     "loc_vat_ly": 0
+    },
+    "timing": {
+     "ms_per_frame": {
+      "cut": 0.23,
+      "court": 7.32,
+      "ball": 45.6,
+      "events": 0.82,
+      "yolo": 0.57,
+      "read_video": 1.77,
+      "render": 7.17
+     },
+     "ms_per_call": {
+      "court": 65.5,
+      "yolo": 21.4
+     },
+     "calls": {
+      "court": 67,
+      "yolo": 16
+     },
+     "analysis_fps": 18.3,
+     "delay_frames": 7,
+     "delay_s": 0.233,
+     "static_candidates_removed": 0,
+     "device": "cuda",
+     "fp16": true,
+     "end_to_end_fps": 15.6
+    },
+    "latency": {
+     "hien_thi_s": 0.23,
+     "cham_vot": {
+      "n": 16,
+      "median_s": 0.57,
+      "max_s": 1.53
+     },
+     "nay": {
+      "n": 8,
+      "median_s": 0.37,
+      "max_s": 0.37
+     },
+     "toc_do_sau_diem_cuoi": {
+      "n": 6,
+      "median_s": 0.37,
+      "max_s": 0.37
+     }
+    }
+   }
+  },
+  "challenger_clay": {
+   "wasb": {
+    "fps": 30.0,
+    "n_frames": 600,
+    "court_pct": 100.0,
+    "ball_pct": 93.5,
+    "hits": [
+     {
+      "frame": 64,
+      "known_at": 80,
+      "hitter_found": false,
+      "hitter_m": [
+       -1.32,
+       -13.52
+      ]
+     },
+     {
+      "frame": 110,
+      "known_at": 125,
+      "hitter_found": true,
+      "hitter_m": [
+       4.35,
+       24.61
+      ]
+     },
+     {
+      "frame": 154,
+      "known_at": 170,
+      "hitter_found": true,
+      "hitter_m": [
+       8.43,
+       -2.48
+      ]
+     },
+     {
+      "frame": 192,
+      "known_at": 206,
+      "hitter_found": true,
+      "hitter_m": [
+       4.13,
+       26.17
+      ]
+     },
+     {
+      "frame": 238,
+      "known_at": 254,
+      "hitter_found": true,
+      "hitter_m": [
+       4.09,
+       -3.03
+      ]
+     },
+     {
+      "frame": 282,
+      "known_at": 296,
+      "hitter_found": true,
+      "hitter_m": [
+       3.59,
+       27.05
+      ]
+     },
+     {
+      "frame": 329,
+      "known_at": 344,
+      "hitter_found": true,
+      "hitter_m": [
+       8.37,
+       -1.61
+      ]
+     },
+     {
+      "frame": 366,
+      "known_at": 380,
+      "hitter_found": true,
+      "hitter_m": [
+       2.6,
+       25.97
+      ]
+     },
+     {
+      "frame": 401,
+      "known_at": 419,
+      "hitter_found": true,
+      "hitter_m": [
+       4.64,
+       -4.01
+      ]
+     },
+     {
+      "frame": 444,
+      "known_at": 458,
+      "hitter_found": true,
+      "hitter_m": [
+       8.03,
+       26.15
+      ]
+     },
+     {
+      "frame": 482,
+      "known_at": 503,
+      "hitter_found": false,
+      "hitter_m": [
+       1.15,
+       -10.45
+      ]
+     },
+     {
+      "frame": 577,
+      "known_at": 593,
+      "hitter_found": true,
+      "hitter_m": [
+       9.15,
+       -2.18
+      ]
+     }
+    ],
+    "bounces": [
+     {
+      "frame": 89,
+      "known_at": 101
+     },
+     {
+      "frame": 138,
+      "known_at": 149
+     },
+     {
+      "frame": 180,
+      "known_at": 191
+     },
+     {
+      "frame": 219,
+      "known_at": 230
+     },
+     {
+      "frame": 266,
+      "known_at": 278
+     },
+     {
+      "frame": 311,
+      "known_at": 323
+     },
+     {
+      "frame": 390,
+      "known_at": 401
+     },
+     {
+      "frame": 428,
+      "known_at": 440
+     },
+     {
+      "frame": 474,
+      "known_at": 485
+     },
+     {
+      "frame": 515,
+      "known_at": 527
+     },
+     {
+      "frame": 530,
+      "known_at": 542
+     },
+     {
+      "frame": 564,
+      "known_at": 575
+     }
+    ],
+    "shots": [
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 110,
+      "to_frame": 138,
+      "hit_m": [
+       4.353675365447998,
+       24.612085342407227
+      ],
+      "to_m": [
+       6.633015155792236,
+       2.5489017963409424
+      ],
+      "hit_px": [
+       549.2933349609375,
+       522.2551879882812
+      ],
+      "to_px": [
+       668.487691316779,
+       134.7400531788568
+      ],
+      "dist_m": 22.18,
+      "time_s": 0.933,
+      "avg_kmh": 85.6,
+      "launch_kmh": 107.9,
+      "hitter_found": true,
+      "known_at": 149
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 154,
+      "to_frame": 180,
+      "hit_m": [
+       8.428818702697754,
+       -2.48179030418396
+      ],
+      "to_m": [
+       3.9447779655456543,
+       19.89665412902832
+      ],
+      "hit_px": [
+       713.30517578125,
+       99.58573913574219
+      ],
+      "to_px": [
+       554.9406118596544,
+       369.97756518758587
+      ],
+      "dist_m": 22.82,
+      "time_s": 0.867,
+      "avg_kmh": 94.8,
+      "launch_kmh": 120.4,
+      "hitter_found": true,
+      "known_at": 191
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 192,
+      "to_frame": 219,
+      "hit_m": [
+       4.125095844268799,
+       26.170042037963867
+      ],
+      "to_m": [
+       2.876497745513916,
+       2.763704299926758
+      ],
+      "hit_px": [
+       523.33447265625,
+       594.1771240234375
+      ],
+      "to_px": [
+       558.1349342542333,
+       139.6907146494915
+      ],
+      "dist_m": 23.44,
+      "time_s": 0.9,
+      "avg_kmh": 93.8,
+      "launch_kmh": 119.9,
+      "hitter_found": true,
+      "known_at": 230
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 238,
+      "to_frame": 266,
+      "hit_m": [
+       4.089660167694092,
+       -3.025273561477661
+      ],
+      "to_m": [
+       2.7888052463531494,
+       19.555147171020508
+      ],
+      "hit_px": [
+       599.8599243164062,
+       100.81034088134766
+      ],
+      "to_px": [
+       494.7838394556342,
+       362.1345654237402
+      ],
+      "dist_m": 22.62,
+      "time_s": 0.933,
+      "avg_kmh": 87.2,
+      "launch_kmh": 110.5,
+      "hitter_found": true,
+      "known_at": 278
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 282,
+      "to_frame": 311,
+      "hit_m": [
+       3.5913023948669434,
+       27.05057716369629
+      ],
+      "to_m": [
+       7.933612823486328,
+       3.711324691772461
+      ],
+      "hit_px": [
+       483.1476745605469,
+       641.3516845703125
+      ],
+      "to_px": [
+       711.3389299447698,
+       141.16867227822263
+      ],
+      "dist_m": 23.74,
+      "time_s": 0.967,
+      "avg_kmh": 88.4,
+      "launch_kmh": 113.4,
+      "hitter_found": true,
+      "known_at": 323
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 366,
+      "to_frame": 390,
+      "hit_m": [
+       2.603377342224121,
+       25.967365264892578
+      ],
+      "to_m": [
+       3.473992347717285,
+       0.9134008288383484
+      ],
+      "hit_px": [
+       412.5499267578125,
+       584.6719360351562
+      ],
+      "to_px": [
+       578.1100423985829,
+       126.31495584566495
+      ],
+      "dist_m": 25.07,
+      "time_s": 0.8,
+      "avg_kmh": 112.8,
+      "launch_kmh": 146.8,
+      "hitter_found": true,
+      "known_at": 401
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 401,
+      "to_frame": 428,
+      "hit_m": [
+       4.638118743896484,
+       -4.012662410736084
+      ],
+      "to_m": [
+       7.670273780822754,
+       17.964447021484375
+      ],
+      "hit_px": [
+       614.6925048828125,
+       94.60665893554688
+      ],
+      "to_px": [
+       744.4378853320217,
+       324.605159487375
+      ],
+      "dist_m": 22.19,
+      "time_s": 0.9,
+      "avg_kmh": 88.7,
+      "launch_kmh": 111.9,
+      "hitter_found": true,
+      "known_at": 440
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 444,
+      "to_frame": 474,
+      "hit_m": [
+       8.025652885437012,
+       26.150175094604492
+      ],
+      "to_m": [
+       3.1235461235046387,
+       -0.5828004479408264
+      ],
+      "hit_px": [
+       836.5611572265625,
+       595.88916015625
+      ],
+      "to_px": [
+       570.8277982512222,
+       117.78746725029964
+      ],
+      "dist_m": 27.18,
+      "time_s": 1.0,
+      "avg_kmh": 97.8,
+      "launch_kmh": 130.3,
+      "hitter_found": true,
+      "known_at": 485
+     }
+    ],
+    "skipped_pairs": {
+     "khong_thay_nguoi_danh": 2,
+     "nay_ngoai_san": 0,
+     "nay_cung_phia": 0,
+     "vo_le_khong_tin": 1,
+     "loc_vat_ly": 0
+    },
+    "timing": {
+     "ms_per_frame": {
+      "cut": 0.26,
+      "court": 7.8,
+      "ball": 15.26,
+      "events": 1.25,
+      "yolo": 0.49,
+      "read_video": 2.13,
+      "render": 14.26
+     },
+     "ms_per_call": {
+      "court": 69.8,
+      "yolo": 24.3
+     },
+     "calls": {
+      "court": 67,
+      "yolo": 12
+     },
+     "analysis_fps": 39.9,
+     "delay_frames": 9,
+     "delay_s": 0.3,
+     "static_candidates_removed": 0,
+     "device": "cuda",
+     "fp16": true,
+     "end_to_end_fps": 23.8
+    },
+    "latency": {
+     "hien_thi_s": 0.3,
+     "cham_vot": {
+      "n": 12,
+      "median_s": 0.52,
+      "max_s": 0.7
+     },
+     "nay": {
+      "n": 12,
+      "median_s": 0.38,
+      "max_s": 0.4
+     },
+     "toc_do_sau_diem_cuoi": {
+      "n": 8,
+      "median_s": 0.37,
+      "max_s": 0.4
+     }
+    }
+   },
+   "v1": {
+    "fps": 30.0,
+    "n_frames": 600,
+    "court_pct": 100.0,
+    "ball_pct": 76.2,
+    "hits": [
+     {
+      "frame": 67,
+      "known_at": 81,
+      "hitter_found": false,
+      "hitter_m": [
+       -1.11,
+       -11.91
+      ]
+     },
+     {
+      "frame": 90,
+      "known_at": 104,
+      "hitter_found": true,
+      "hitter_m": [
+       5.09,
+       24.67
+      ]
+     },
+     {
+      "frame": 110,
+      "known_at": 124,
+      "hitter_found": true,
+      "hitter_m": [
+       4.35,
+       24.61
+      ]
+     },
+     {
+      "frame": 156,
+      "known_at": 170,
+      "hitter_found": true,
+      "hitter_m": [
+       8.55,
+       -2.39
+      ]
+     },
+     {
+      "frame": 192,
+      "known_at": 206,
+      "hitter_found": true,
+      "hitter_m": [
+       4.13,
+       26.17
+      ]
+     },
+     {
+      "frame": 240,
+      "known_at": 255,
+      "hitter_found": true,
+      "hitter_m": [
+       3.99,
+       -3.32
+      ]
+     },
+     {
+      "frame": 282,
+      "known_at": 296,
+      "hitter_found": true,
+      "hitter_m": [
+       3.59,
+       27.05
+      ]
+     },
+     {
+      "frame": 323,
+      "known_at": 342,
+      "hitter_found": true,
+      "hitter_m": [
+       8.25,
+       -1.81
+      ]
+     },
+     {
+      "frame": 346,
+      "known_at": 360,
+      "hitter_found": true,
+      "hitter_m": [
+       3.43,
+       26.6
+      ]
+     },
+     {
+      "frame": 366,
+      "known_at": 380,
+      "hitter_found": true,
+      "hitter_m": [
+       2.6,
+       25.97
+      ]
+     },
+     {
+      "frame": 398,
+      "known_at": 420,
+      "hitter_found": true,
+      "hitter_m": [
+       4.93,
+       -3.65
+      ]
+     },
+     {
+      "frame": 444,
+      "known_at": 458,
+      "hitter_found": true,
+      "hitter_m": [
+       8.03,
+       26.15
+      ]
+     },
+     {
+      "frame": 490,
+      "known_at": 504,
+      "hitter_found": false,
+      "hitter_m": [
+       1.2,
+       -9.14
+      ]
+     },
+     {
+      "frame": 574,
+      "known_at": 591,
+      "hitter_found": true,
+      "hitter_m": [
+       9.07,
+       -1.95
+      ]
+     }
+    ],
+    "bounces": [
+     {
+      "frame": 43,
+      "known_at": 54
+     },
+     {
+      "frame": 98,
+      "known_at": 109
+     },
+     {
+      "frame": 138,
+      "known_at": 149
+     },
+     {
+      "frame": 180,
+      "known_at": 191
+     },
+     {
+      "frame": 266,
+      "known_at": 277
+     },
+     {
+      "frame": 310,
+      "known_at": 321
+     },
+     {
+      "frame": 351,
+      "known_at": 362
+     },
+     {
+      "frame": 389,
+      "known_at": 400
+     },
+     {
+      "frame": 427,
+      "known_at": 438
+     },
+     {
+      "frame": 474,
+      "known_at": 485
+     },
+     {
+      "frame": 516,
+      "known_at": 527
+     },
+     {
+      "frame": 530,
+      "known_at": 541
+     },
+     {
+      "frame": 562,
+      "known_at": 573
+     }
+    ],
+    "shots": [
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 110,
+      "to_frame": 138,
+      "hit_m": [
+       4.353675365447998,
+       24.612085342407227
+      ],
+      "to_m": [
+       6.635049343109131,
+       2.8232853412628174
+      ],
+      "hit_px": [
+       549.2933349609375,
+       522.2551879882812
+      ],
+      "to_px": [
+       668.7692307692307,
+       136.76923076923077
+      ],
+      "dist_m": 21.91,
+      "time_s": 0.933,
+      "avg_kmh": 84.5,
+      "launch_kmh": 106.2,
+      "hitter_found": true,
+      "known_at": 149
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 156,
+      "to_frame": 180,
+      "hit_m": [
+       8.552284240722656,
+       -2.3943331241607666
+      ],
+      "to_m": [
+       3.974072217941284,
+       19.95317840576172
+      ],
+      "hit_px": [
+       716.8026123046875,
+       99.92594146728516
+      ],
+      "to_px": [
+       556.3076923076923,
+       371.38461538461536
+      ],
+      "dist_m": 22.81,
+      "time_s": 0.8,
+      "avg_kmh": 102.7,
+      "launch_kmh": 130.3,
+      "hitter_found": true,
+      "known_at": 191
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 240,
+      "to_frame": 266,
+      "hit_m": [
+       3.9872665405273438,
+       -3.3176400661468506
+      ],
+      "to_m": [
+       2.794868230819702,
+       19.5607967376709
+      ],
+      "hit_px": [
+       597.4898681640625,
+       99.28874206542969
+      ],
+      "to_px": [
+       495.06666666666666,
+       362.26666666666665
+      ],
+      "dist_m": 22.91,
+      "time_s": 0.867,
+      "avg_kmh": 95.2,
+      "launch_kmh": 121.0,
+      "hitter_found": true,
+      "known_at": 277
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 282,
+      "to_frame": 310,
+      "hit_m": [
+       3.5913023948669434,
+       27.05057716369629
+      ],
+      "to_m": [
+       7.921655178070068,
+       3.3796322345733643
+      ],
+      "hit_px": [
+       483.1476745605469,
+       641.3516845703125
+      ],
+      "to_px": [
+       710.3076923076923,
+       138.6153846153846
+      ],
+      "dist_m": 24.06,
+      "time_s": 0.933,
+      "avg_kmh": 92.8,
+      "launch_kmh": 119.5,
+      "hitter_found": true,
+      "known_at": 321
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 366,
+      "to_frame": 389,
+      "hit_m": [
+       2.603377342224121,
+       25.967365264892578
+      ],
+      "to_m": [
+       3.4212446212768555,
+       1.2964239120483398
+      ],
+      "hit_px": [
+       412.5499267578125,
+       584.6719360351562
+      ],
+      "to_px": [
+       576.0,
+       129.0
+      ],
+      "dist_m": 24.68,
+      "time_s": 0.767,
+      "avg_kmh": 115.9,
+      "launch_kmh": 150.2,
+      "hitter_found": true,
+      "known_at": 400
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 398,
+      "to_frame": 427,
+      "hit_m": [
+       4.929653167724609,
+       -3.648500442504883
+      ],
+      "to_m": [
+       7.4873480796813965,
+       17.488637924194336
+      ],
+      "hit_px": [
+       621.948486328125,
+       96.28184509277344
+      ],
+      "to_px": [
+       733.0,
+       315.0
+      ],
+      "dist_m": 21.29,
+      "time_s": 0.967,
+      "avg_kmh": 79.3,
+      "launch_kmh": 99.0,
+      "hitter_found": true,
+      "known_at": 438
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 444,
+      "to_frame": 474,
+      "hit_m": [
+       8.025652885437012,
+       26.150175094604492
+      ],
+      "to_m": [
+       3.182737112045288,
+       -0.31196847558021545
+      ],
+      "hit_px": [
+       836.5611572265625,
+       595.88916015625
+      ],
+      "to_px": [
+       572.0,
+       119.42857142857143
+      ],
+      "dist_m": 26.9,
+      "time_s": 1.0,
+      "avg_kmh": 96.8,
+      "launch_kmh": 128.6,
+      "hitter_found": true,
+      "known_at": 485
+     }
+    ],
+    "skipped_pairs": {
+     "khong_thay_nguoi_danh": 1,
+     "nay_ngoai_san": 0,
+     "nay_cung_phia": 2,
+     "vo_le_khong_tin": 3,
+     "loc_vat_ly": 0
+    },
+    "timing": {
+     "ms_per_frame": {
+      "cut": 0.22,
+      "court": 7.08,
+      "ball": 45.19,
+      "events": 1.13,
+      "yolo": 0.5,
+      "read_video": 1.73,
+      "render": 7.83
+     },
+     "ms_per_call": {
+      "court": 63.4,
+      "yolo": 21.4
+     },
+     "calls": {
+      "court": 67,
+      "yolo": 14
+     },
+     "analysis_fps": 18.5,
+     "delay_frames": 7,
+     "delay_s": 0.233,
+     "static_candidates_removed": 0,
+     "device": "cuda",
+     "fp16": true,
+     "end_to_end_fps": 15.6
+    },
+    "latency": {
+     "hien_thi_s": 0.23,
+     "cham_vot": {
+      "n": 14,
+      "median_s": 0.47,
+      "max_s": 0.73
+     },
+     "nay": {
+      "n": 13,
+      "median_s": 0.37,
+      "max_s": 0.37
+     },
+     "toc_do_sau_diem_cuoi": {
+      "n": 7,
+      "median_s": 0.37,
+      "max_s": 0.37
+     }
+    }
+   }
+  },
+  "usopen_hard": {
+   "wasb": {
+    "fps": 29.97,
+    "n_frames": 599,
+    "court_pct": 100.0,
+    "ball_pct": 49.2,
+    "hits": [
+     {
+      "frame": 29,
+      "known_at": 47,
+      "hitter_found": false,
+      "hitter_m": [
+       13.35,
+       -17.29
+      ]
+     },
+     {
+      "frame": 63,
+      "known_at": 86,
+      "hitter_found": true,
+      "hitter_m": [
+       4.86,
+       -0.11
+      ]
+     },
+     {
+      "frame": 98,
+      "known_at": 119,
+      "hitter_found": true,
+      "hitter_m": [
+       4.9,
+       0.0
+      ]
+     },
+     {
+      "frame": 111,
+      "known_at": 125,
+      "hitter_found": true,
+      "hitter_m": [
+       4.92,
+       0.02
+      ]
+     },
+     {
+      "frame": 129,
+      "known_at": 173,
+      "hitter_found": true,
+      "hitter_m": [
+       4.9,
+       0.16
+      ]
+     },
+     {
+      "frame": 188,
+      "known_at": 203,
+      "hitter_found": true,
+      "hitter_m": [
+       4.75,
+       0.1
+      ]
+     },
+     {
+      "frame": 219,
+      "known_at": 236,
+      "hitter_found": false,
+      "hitter_m": [
+       -4.17,
+       -30.53
+      ]
+     },
+     {
+      "frame": 286,
+      "known_at": 305,
+      "hitter_found": true,
+      "hitter_m": [
+       4.91,
+       0.22
+      ]
+     },
+     {
+      "frame": 298,
+      "known_at": 332,
+      "hitter_found": true,
+      "hitter_m": [
+       4.87,
+       0.09
+      ]
+     },
+     {
+      "frame": 374,
+      "known_at": 416,
+      "hitter_found": true,
+      "hitter_m": [
+       9.31,
+       26.77
+      ]
+     },
+     {
+      "frame": 432,
+      "known_at": 446,
+      "hitter_found": true,
+      "hitter_m": [
+       5.0,
+       0.12
+      ]
+     },
+     {
+      "frame": 459,
+      "known_at": 476,
+      "hitter_found": true,
+      "hitter_m": [
+       4.74,
+       1.82
+      ]
+     },
+     {
+      "frame": 497,
+      "known_at": 515,
+      "hitter_found": true,
+      "hitter_m": [
+       6.61,
+       25.8
+      ]
+     },
+     {
+      "frame": 549,
+      "known_at": 569,
+      "hitter_found": false,
+      "hitter_m": [
+       12.68,
+       -20.15
+      ]
+     }
+    ],
+    "bounces": [
+     {
+      "frame": 58,
+      "known_at": 71
+     },
+     {
+      "frame": 117,
+      "known_at": 128
+     },
+     {
+      "frame": 141,
+      "known_at": 152
+     },
+     {
+      "frame": 164,
+      "known_at": 176
+     },
+     {
+      "frame": 168,
+      "known_at": 179
+     },
+     {
+      "frame": 238,
+      "known_at": 251
+     },
+     {
+      "frame": 247,
+      "known_at": 260
+     },
+     {
+      "frame": 253,
+      "known_at": 266
+     },
+     {
+      "frame": 446,
+      "known_at": 458
+     },
+     {
+      "frame": 487,
+      "known_at": 500
+     },
+     {
+      "frame": 518,
+      "known_at": 530
+     },
+     {
+      "frame": 543,
+      "known_at": 554
+     },
+     {
+      "frame": 572,
+      "known_at": 584
+     }
+    ],
+    "shots": [
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 459,
+      "to_frame": 487,
+      "hit_m": [
+       4.738961696624756,
+       1.8192119598388672
+      ],
+      "to_m": [
+       8.411703109741211,
+       17.681766510009766
+      ],
+      "hit_px": [
+       597.1993408203125,
+       202.0697021484375
+      ],
+      "to_px": [
+       792.3199130661642,
+       403.9498534731773
+      ],
+      "dist_m": 16.28,
+      "time_s": 0.934,
+      "avg_kmh": 62.7,
+      "launch_kmh": 74.3,
+      "hitter_found": true,
+      "known_at": 500
+     }
+    ],
+    "skipped_pairs": {
+     "khong_thay_nguoi_danh": 3,
+     "nay_ngoai_san": 0,
+     "nay_cung_phia": 4,
+     "vo_le_khong_tin": 6,
+     "loc_vat_ly": 0
+    },
+    "timing": {
+     "ms_per_frame": {
+      "cut": 0.26,
+      "court": 7.84,
+      "ball": 14.19,
+      "events": 0.77,
+      "yolo": 0.52,
+      "read_video": 2.12,
+      "render": 12.64
+     },
+     "ms_per_call": {
+      "court": 70.1,
+      "yolo": 22.4
+     },
+     "calls": {
+      "court": 67,
+      "yolo": 14
+     },
+     "analysis_fps": 42.4,
+     "delay_frames": 9,
+     "delay_s": 0.3,
+     "static_candidates_removed": 0,
+     "device": "cuda",
+     "fp16": true,
+     "end_to_end_fps": 25.7
+    },
+    "latency": {
+     "hien_thi_s": 0.3,
+     "cham_vot": {
+      "n": 14,
+      "median_s": 0.62,
+      "max_s": 1.47
+     },
+     "nay": {
+      "n": 13,
+      "median_s": 0.4,
+      "max_s": 0.43
+     },
+     "toc_do_sau_diem_cuoi": {
+      "n": 1,
+      "median_s": 0.43,
+      "max_s": 0.43
+     }
+    }
+   },
+   "v1": {
+    "fps": 29.97,
+    "n_frames": 599,
+    "court_pct": 100.0,
+    "ball_pct": 32.9,
+    "hits": [
+     {
+      "frame": 52,
+      "known_at": 66,
+      "hitter_found": true,
+      "hitter_m": [
+       9.29,
+       26.71
+      ]
+     },
+     {
+      "frame": 266,
+      "known_at": 280,
+      "hitter_found": true,
+      "hitter_m": [
+       4.93,
+       -0.08
+      ]
+     },
+     {
+      "frame": 293,
+      "known_at": 307,
+      "hitter_found": true,
+      "hitter_m": [
+       4.86,
+       -0.0
+      ]
+     },
+     {
+      "frame": 374,
+      "known_at": 404,
+      "hitter_found": true,
+      "hitter_m": [
+       9.31,
+       26.77
+      ]
+     },
+     {
+      "frame": 427,
+      "known_at": 441,
+      "hitter_found": true,
+      "hitter_m": [
+       5.02,
+       0.12
+      ]
+     },
+     {
+      "frame": 460,
+      "known_at": 476,
+      "hitter_found": true,
+      "hitter_m": [
+       4.71,
+       1.84
+      ]
+     },
+     {
+      "frame": 496,
+      "known_at": 513,
+      "hitter_found": true,
+      "hitter_m": [
+       6.61,
+       25.79
+      ]
+     },
+     {
+      "frame": 550,
+      "known_at": 569,
+      "hitter_found": false,
+      "hitter_m": [
+       12.42,
+       -19.83
+      ]
+     }
+    ],
+    "bounces": [
+     {
+      "frame": 102,
+      "known_at": 113
+     },
+     {
+      "frame": 196,
+      "known_at": 207
+     },
+     {
+      "frame": 445,
+      "known_at": 456
+     },
+     {
+      "frame": 487,
+      "known_at": 498
+     },
+     {
+      "frame": 518,
+      "known_at": 529
+     },
+     {
+      "frame": 543,
+      "known_at": 554
+     },
+     {
+      "frame": 572,
+      "known_at": 583
+     }
+    ],
+    "shots": [
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 460,
+      "to_frame": 487,
+      "hit_m": [
+       4.714159965515137,
+       1.840118646621704
+      ],
+      "to_m": [
+       8.418174743652344,
+       17.73531723022461
+      ],
+      "hit_px": [
+       596.2881469726562,
+       202.236328125
+      ],
+      "to_px": [
+       793.0,
+       405.0
+      ],
+      "dist_m": 16.32,
+      "time_s": 0.901,
+      "avg_kmh": 65.2,
+      "launch_kmh": 77.2,
+      "hitter_found": true,
+      "known_at": 500
+     }
+    ],
+    "skipped_pairs": {
+     "khong_thay_nguoi_danh": 1,
+     "nay_ngoai_san": 1,
+     "nay_cung_phia": 2,
+     "vo_le_khong_tin": 3,
+     "loc_vat_ly": 0
+    },
+    "timing": {
+     "ms_per_frame": {
+      "cut": 0.22,
+      "court": 7.37,
+      "ball": 45.84,
+      "events": 0.59,
+      "yolo": 0.31,
+      "read_video": 1.74,
+      "render": 6.91
+     },
+     "ms_per_call": {
+      "court": 65.9,
+      "yolo": 23.4
+     },
+     "calls": {
+      "court": 67,
+      "yolo": 8
+     },
+     "analysis_fps": 18.4,
+     "delay_frames": 7,
+     "delay_s": 0.234,
+     "static_candidates_removed": 0,
+     "device": "cuda",
+     "fp16": true,
+     "end_to_end_fps": 15.7
+    },
+    "latency": {
+     "hien_thi_s": 0.23,
+     "cham_vot": {
+      "n": 8,
+      "median_s": 0.5,
+      "max_s": 1.0
+     },
+     "nay": {
+      "n": 7,
+      "median_s": 0.37,
+      "max_s": 0.37
+     },
+     "toc_do_sau_diem_cuoi": {
+      "n": 1,
+      "median_s": 0.43,
+      "max_s": 0.43
+     }
+    }
+   }
+  },
+  "wimbledon_grass": {
+   "wasb": {
+    "fps": 25.0,
+    "n_frames": 500,
+    "court_pct": 100.0,
+    "ball_pct": 56.0,
+    "hits": [
+     {
+      "frame": 38,
+      "known_at": 53,
+      "hitter_found": true,
+      "hitter_m": [
+       8.76,
+       -0.04
+      ]
+     },
+     {
+      "frame": 74,
+      "known_at": 86,
+      "hitter_found": false,
+      "hitter_m": [
+       7.76,
+       21.42
+      ]
+     },
+     {
+      "frame": 87,
+      "known_at": 101,
+      "hitter_found": false,
+      "hitter_m": [
+       7.72,
+       26.14
+      ]
+     },
+     {
+      "frame": 110,
+      "known_at": 146,
+      "hitter_found": true,
+      "hitter_m": [
+       4.72,
+       25.11
+      ]
+     },
+     {
+      "frame": 164,
+      "known_at": 176,
+      "hitter_found": true,
+      "hitter_m": [
+       4.74,
+       25.01
+      ]
+     },
+     {
+      "frame": 180,
+      "known_at": 194,
+      "hitter_found": true,
+      "hitter_m": [
+       4.76,
+       24.43
+      ]
+     },
+     {
+      "frame": 190,
+      "known_at": 230,
+      "hitter_found": false,
+      "hitter_m": [
+       -11.48,
+       -31.72
+      ]
+     },
+     {
+      "frame": 251,
+      "known_at": 287,
+      "hitter_found": false,
+      "hitter_m": [
+       6.87,
+       26.03
+      ]
+     },
+     {
+      "frame": 314,
+      "known_at": 326,
+      "hitter_found": true,
+      "hitter_m": [
+       4.82,
+       24.71
+      ]
+     },
+     {
+      "frame": 323,
+      "known_at": 335,
+      "hitter_found": true,
+      "hitter_m": [
+       4.82,
+       24.77
+      ]
+     }
+    ],
+    "bounces": [
+     {
+      "frame": 19,
+      "known_at": 29
+     },
+     {
+      "frame": 68,
+      "known_at": 80
+     },
+     {
+      "frame": 104,
+      "known_at": 116
+     },
+     {
+      "frame": 149,
+      "known_at": 161
+     },
+     {
+      "frame": 151,
+      "known_at": 161
+     },
+     {
+      "frame": 173,
+      "known_at": 185
+     },
+     {
+      "frame": 228,
+      "known_at": 239
+     },
+     {
+      "frame": 234,
+      "known_at": 245
+     },
+     {
+      "frame": 245,
+      "known_at": 257
+     },
+     {
+      "frame": 302,
+      "known_at": 314
+     },
+     {
+      "frame": 310,
+      "known_at": 320
+     },
+     {
+      "frame": 319,
+      "known_at": 329
+     },
+     {
+      "frame": 329,
+      "known_at": 341
+     },
+     {
+      "frame": 338,
+      "known_at": 350
+     },
+     {
+      "frame": 483,
+      "known_at": 494
+     }
+    ],
+    "shots": [
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 38,
+      "to_frame": 68,
+      "hit_m": [
+       8.758031845092773,
+       -0.04055927321314812
+      ],
+      "to_m": [
+       7.54001522064209,
+       22.535112380981445
+      ],
+      "hit_px": [
+       815.425048828125,
+       247.98013305664062
+      ],
+      "to_px": [
+       830.7289910497964,
+       602.5178234528587
+      ],
+      "dist_m": 22.61,
+      "time_s": 1.2,
+      "avg_kmh": 67.8,
+      "launch_kmh": 85.9,
+      "hitter_found": true,
+      "known_at": 80
+     }
+    ],
+    "skipped_pairs": {
+     "khong_thay_nguoi_danh": 3,
+     "nay_ngoai_san": 1,
+     "nay_cung_phia": 3,
+     "vo_le_khong_tin": 2,
+     "loc_vat_ly": 0
+    },
+    "timing": {
+     "ms_per_frame": {
+      "cut": 0.26,
+      "court": 8.81,
+      "ball": 14.89,
+      "events": 0.78,
+      "yolo": 0.49,
+      "read_video": 2.08,
+      "render": 12.78
+     },
+     "ms_per_call": {
+      "court": 69.9,
+      "yolo": 24.3
+     },
+     "calls": {
+      "court": 63,
+      "yolo": 10
+     },
+     "analysis_fps": 39.6,
+     "delay_frames": 8,
+     "delay_s": 0.32,
+     "static_candidates_removed": 248,
+     "device": "cuda",
+     "fp16": true,
+     "end_to_end_fps": 24.6
+    },
+    "latency": {
+     "hien_thi_s": 0.32,
+     "cham_vot": {
+      "n": 10,
+      "median_s": 0.56,
+      "max_s": 1.6
+     },
+     "nay": {
+      "n": 15,
+      "median_s": 0.48,
+      "max_s": 0.48
+     },
+     "toc_do_sau_diem_cuoi": {
+      "n": 1,
+      "median_s": 0.48,
+      "max_s": 0.48
+     }
+    }
+   },
+   "v1": {
+    "fps": 25.0,
+    "n_frames": 500,
+    "court_pct": 100.0,
+    "ball_pct": 49.0,
+    "hits": [
+     {
+      "frame": 38,
+      "known_at": 53,
+      "hitter_found": true,
+      "hitter_m": [
+       8.76,
+       -0.04
+      ]
+     },
+     {
+      "frame": 75,
+      "known_at": 87,
+      "hitter_found": false,
+      "hitter_m": [
+       7.82,
+       21.38
+      ]
+     },
+     {
+      "frame": 87,
+      "known_at": 99,
+      "hitter_found": false,
+      "hitter_m": [
+       7.7,
+       25.96
+      ]
+     },
+     {
+      "frame": 108,
+      "known_at": 148,
+      "hitter_found": true,
+      "hitter_m": [
+       4.72,
+       25.13
+      ]
+     },
+     {
+      "frame": 163,
+      "known_at": 176,
+      "hitter_found": true,
+      "hitter_m": [
+       4.74,
+       25.01
+      ]
+     },
+     {
+      "frame": 181,
+      "known_at": 193,
+      "hitter_found": true,
+      "hitter_m": [
+       4.77,
+       24.42
+      ]
+     },
+     {
+      "frame": 221,
+      "known_at": 233,
+      "hitter_found": true,
+      "hitter_m": [
+       4.87,
+       24.64
+      ]
+     },
+     {
+      "frame": 285,
+      "known_at": 298,
+      "hitter_found": true,
+      "hitter_m": [
+       4.8,
+       24.69
+      ]
+     },
+     {
+      "frame": 304,
+      "known_at": 316,
+      "hitter_found": true,
+      "hitter_m": [
+       4.77,
+       24.65
+      ]
+     },
+     {
+      "frame": 443,
+      "known_at": 457,
+      "hitter_found": true,
+      "hitter_m": [
+       4.81,
+       24.68
+      ]
+     }
+    ],
+    "bounces": [
+     {
+      "frame": 19,
+      "known_at": 29
+     },
+     {
+      "frame": 68,
+      "known_at": 78
+     },
+     {
+      "frame": 104,
+      "known_at": 114
+     },
+     {
+      "frame": 148,
+      "known_at": 158
+     },
+     {
+      "frame": 151,
+      "known_at": 161
+     },
+     {
+      "frame": 173,
+      "known_at": 183
+     },
+     {
+      "frame": 228,
+      "known_at": 238
+     },
+     {
+      "frame": 234,
+      "known_at": 244
+     },
+     {
+      "frame": 245,
+      "known_at": 255
+     },
+     {
+      "frame": 310,
+      "known_at": 320
+     },
+     {
+      "frame": 320,
+      "known_at": 330
+     },
+     {
+      "frame": 329,
+      "known_at": 339
+     },
+     {
+      "frame": 483,
+      "known_at": 493
+     }
+    ],
+    "shots": [
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 38,
+      "to_frame": 68,
+      "hit_m": [
+       8.758031845092773,
+       -0.04055927321314812
+      ],
+      "to_m": [
+       7.55950403213501,
+       22.561222076416016
+      ],
+      "hit_px": [
+       815.425048828125,
+       247.98013305664062
+      ],
+      "to_px": [
+       832.7692307692307,
+       603.2307692307693
+      ],
+      "dist_m": 22.63,
+      "time_s": 1.2,
+      "avg_kmh": 67.9,
+      "launch_kmh": 86.0,
+      "hitter_found": true,
+      "known_at": 80
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 443,
+      "to_frame": 483,
+      "hit_m": [
+       4.807224750518799,
+       24.67519187927246
+      ],
+      "to_m": [
+       7.119988441467285,
+       4.8551154136657715
+      ],
+      "hit_px": [
+       561.713623046875,
+       663.94580078125
+      ],
+      "to_px": [
+       737.0,
+       293.0
+      ],
+      "dist_m": 19.95,
+      "time_s": 1.6,
+      "avg_kmh": 44.9,
+      "launch_kmh": 55.3,
+      "hitter_found": true,
+      "known_at": 493
+     }
+    ],
+    "skipped_pairs": {
+     "khong_thay_nguoi_danh": 1,
+     "nay_ngoai_san": 0,
+     "nay_cung_phia": 4,
+     "vo_le_khong_tin": 3,
+     "loc_vat_ly": 0
+    },
+    "timing": {
+     "ms_per_frame": {
+      "cut": 0.22,
+      "court": 8.12,
+      "ball": 45.15,
+      "events": 0.69,
+      "yolo": 0.45,
+      "read_video": 1.77,
+      "render": 6.0
+     },
+     "ms_per_call": {
+      "court": 64.4,
+      "yolo": 22.5
+     },
+     "calls": {
+      "court": 63,
+      "yolo": 10
+     },
+     "analysis_fps": 18.3,
+     "delay_frames": 6,
+     "delay_s": 0.24,
+     "static_candidates_removed": 0,
+     "device": "cuda",
+     "fp16": true,
+     "end_to_end_fps": 15.9
+    },
+    "latency": {
+     "hien_thi_s": 0.24,
+     "cham_vot": {
+      "n": 10,
+      "median_s": 0.5,
+      "max_s": 1.6
+     },
+     "nay": {
+      "n": 13,
+      "median_s": 0.4,
+      "max_s": 0.4
+     },
+     "toc_do_sau_diem_cuoi": {
+      "n": 2,
+      "median_s": 0.44,
+      "max_s": 0.48
+     }
+    }
+   }
+  },
+  "wimbledon_grass2": {
+   "wasb": {
+    "fps": 25.0,
+    "n_frames": 500,
+    "court_pct": 89.8,
+    "ball_pct": 77.8,
+    "hits": [
+     {
+      "frame": 69,
+      "known_at": 83,
+      "hitter_found": true,
+      "hitter_m": [
+       4.93,
+       0.12
+      ]
+     },
+     {
+      "frame": 89,
+      "known_at": 104,
+      "hitter_found": true,
+      "hitter_m": [
+       4.98,
+       0.16
+      ]
+     },
+     {
+      "frame": 105,
+      "known_at": 119,
+      "hitter_found": true,
+      "hitter_m": [
+       5.01,
+       1.03
+      ]
+     },
+     {
+      "frame": 116,
+      "known_at": 128,
+      "hitter_found": true,
+      "hitter_m": [
+       7.52,
+       25.42
+      ]
+     },
+     {
+      "frame": 156,
+      "known_at": 170,
+      "hitter_found": true,
+      "hitter_m": [
+       5.31,
+       1.31
+      ]
+     },
+     {
+      "frame": 187,
+      "known_at": 200,
+      "hitter_found": true,
+      "hitter_m": [
+       3.65,
+       26.03
+      ]
+     },
+     {
+      "frame": 201,
+      "known_at": 215,
+      "hitter_found": true,
+      "hitter_m": [
+       5.09,
+       -0.98
+      ]
+     },
+     {
+      "frame": 224,
+      "known_at": 242,
+      "hitter_found": true,
+      "hitter_m": [
+       4.7,
+       -0.13
+      ]
+     },
+     {
+      "frame": 237,
+      "known_at": 251,
+      "hitter_found": true,
+      "hitter_m": [
+       4.89,
+       0.18
+      ]
+     },
+     {
+      "frame": 257,
+      "known_at": 269,
+      "hitter_found": true,
+      "hitter_m": [
+       2.79,
+       25.95
+      ]
+     },
+     {
+      "frame": 281,
+      "known_at": 299,
+      "hitter_found": true,
+      "hitter_m": [
+       4.57,
+       -0.76
+      ]
+     },
+     {
+      "frame": 305,
+      "known_at": 320,
+      "hitter_found": true,
+      "hitter_m": [
+       2.01,
+       0.85
+      ]
+     },
+     {
+      "frame": 326,
+      "known_at": 338,
+      "hitter_found": true,
+      "hitter_m": [
+       7.34,
+       26.07
+      ]
+     },
+     {
+      "frame": 343,
+      "known_at": 356,
+      "hitter_found": false,
+      "hitter_m": [
+       16.99,
+       -31.2
+      ]
+     },
+     {
+      "frame": 410,
+      "known_at": 422,
+      "hitter_found": false,
+      "hitter_m": [
+       13.79,
+       -26.93
+      ]
+     },
+     {
+      "frame": 423,
+      "known_at": 437,
+      "hitter_found": false,
+      "hitter_m": [
+       12.68,
+       -27.8
+      ]
+     },
+     {
+      "frame": 466,
+      "known_at": 479,
+      "hitter_found": true,
+      "hitter_m": [
+       4.05,
+       25.48
+      ]
+     },
+     {
+      "frame": 495,
+      "known_at": 499,
+      "hitter_found": true,
+      "hitter_m": [
+       5.47,
+       -2.64
+      ]
+     }
+    ],
+    "bounces": [
+     {
+      "frame": 61,
+      "known_at": 71
+     },
+     {
+      "frame": 144,
+      "known_at": 155
+     },
+     {
+      "frame": 176,
+      "known_at": 188
+     },
+     {
+      "frame": 212,
+      "known_at": 224
+     },
+     {
+      "frame": 243,
+      "known_at": 254
+     },
+     {
+      "frame": 294,
+      "known_at": 305
+     },
+     {
+      "frame": 331,
+      "known_at": 341
+     },
+     {
+      "frame": 334,
+      "known_at": 344
+     },
+     {
+      "frame": 349,
+      "known_at": 359
+     },
+     {
+      "frame": 354,
+      "known_at": 365
+     },
+     {
+      "frame": 365,
+      "known_at": 377
+     },
+     {
+      "frame": 368,
+      "known_at": 380
+     },
+     {
+      "frame": 396,
+      "known_at": 407
+     },
+     {
+      "frame": 403,
+      "known_at": 413
+     },
+     {
+      "frame": 443,
+      "known_at": 455
+     },
+     {
+      "frame": 454,
+      "known_at": 464
+     },
+     {
+      "frame": 461,
+      "known_at": 473
+     },
+     {
+      "frame": 485,
+      "known_at": 497
+     }
+    ],
+    "shots": [
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 116,
+      "to_frame": 144,
+      "hit_m": [
+       7.517630100250244,
+       25.42265510559082
+      ],
+      "to_m": [
+       4.9714484214782715,
+       4.200129985809326
+      ],
+      "hit_px": [
+       791.4954833984375,
+       697.2610473632812
+      ],
+      "to_px": [
+       556.4916434169797,
+       276.98948414815686
+      ],
+      "dist_m": 21.37,
+      "time_s": 1.12,
+      "avg_kmh": 68.7,
+      "launch_kmh": 85.9,
+      "hitter_found": true,
+      "known_at": 155
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 156,
+      "to_frame": 176,
+      "hit_m": [
+       5.31462287902832,
+       1.3088597059249878
+      ],
+      "to_m": [
+       5.749034404754639,
+       23.548900604248047
+      ],
+      "hit_px": [
+       601.2345581054688,
+       245.82972717285156
+      ],
+      "to_px": [
+       691.4057019546733,
+       639.3918105738182
+      ],
+      "dist_m": 22.24,
+      "time_s": 0.8,
+      "avg_kmh": 100.1,
+      "launch_kmh": 126.3,
+      "hitter_found": true,
+      "known_at": 188
+     }
+    ],
+    "skipped_pairs": {
+     "khong_thay_nguoi_danh": 2,
+     "nay_ngoai_san": 1,
+     "nay_cung_phia": 3,
+     "vo_le_khong_tin": 8,
+     "loc_vat_ly": 1
+    },
+    "timing": {
+     "ms_per_frame": {
+      "cut": 0.27,
+      "court": 11.29,
+      "ball": 16.24,
+      "events": 1.14,
+      "yolo": 0.98,
+      "read_video": 2.21,
+      "render": 16.56
+     },
+     "ms_per_call": {
+      "court": 88.2,
+      "yolo": 27.2
+     },
+     "calls": {
+      "court": 64,
+      "yolo": 18
+     },
+     "analysis_fps": 33.4,
+     "delay_frames": 8,
+     "delay_s": 0.32,
+     "static_candidates_removed": 0,
+     "device": "cuda",
+     "fp16": true,
+     "end_to_end_fps": 20.3
+    },
+    "latency": {
+     "hien_thi_s": 0.32,
+     "cham_vot": {
+      "n": 18,
+      "median_s": 0.56,
+      "max_s": 0.72
+     },
+     "nay": {
+      "n": 18,
+      "median_s": 0.44,
+      "max_s": 0.48
+     },
+     "toc_do_sau_diem_cuoi": {
+      "n": 2,
+      "median_s": 0.46,
+      "max_s": 0.48
+     }
+    }
+   },
+   "v1": {
+    "fps": 25.0,
+    "n_frames": 500,
+    "court_pct": 89.8,
+    "ball_pct": 72.8,
+    "hits": [
+     {
+      "frame": 89,
+      "known_at": 102,
+      "hitter_found": true,
+      "hitter_m": [
+       4.98,
+       0.16
+      ]
+     },
+     {
+      "frame": 116,
+      "known_at": 128,
+      "hitter_found": true,
+      "hitter_m": [
+       7.52,
+       25.42
+      ]
+     },
+     {
+      "frame": 156,
+      "known_at": 168,
+      "hitter_found": true,
+      "hitter_m": [
+       5.31,
+       1.31
+      ]
+     },
+     {
+      "frame": 201,
+      "known_at": 213,
+      "hitter_found": true,
+      "hitter_m": [
+       5.09,
+       -0.98
+      ]
+     },
+     {
+      "frame": 228,
+      "known_at": 240,
+      "hitter_found": false,
+      "hitter_m": [
+       8.41,
+       -28.33
+      ]
+     },
+     {
+      "frame": 256,
+      "known_at": 268,
+      "hitter_found": true,
+      "hitter_m": [
+       2.86,
+       25.96
+      ]
+     },
+     {
+      "frame": 281,
+      "known_at": 297,
+      "hitter_found": true,
+      "hitter_m": [
+       4.57,
+       -0.76
+      ]
+     },
+     {
+      "frame": 306,
+      "known_at": 319,
+      "hitter_found": true,
+      "hitter_m": [
+       1.95,
+       0.84
+      ]
+     },
+     {
+      "frame": 316,
+      "known_at": 328,
+      "hitter_found": true,
+      "hitter_m": [
+       1.74,
+       0.99
+      ]
+     },
+     {
+      "frame": 335,
+      "known_at": 348,
+      "hitter_found": false,
+      "hitter_m": [
+       7.34,
+       -28.77
+      ]
+     },
+     {
+      "frame": 394,
+      "known_at": 406,
+      "hitter_found": true,
+      "hitter_m": [
+       7.22,
+       26.04
+      ]
+     },
+     {
+      "frame": 407,
+      "known_at": 419,
+      "hitter_found": true,
+      "hitter_m": [
+       2.81,
+       -1.09
+      ]
+     },
+     {
+      "frame": 424,
+      "known_at": 437,
+      "hitter_found": false,
+      "hitter_m": [
+       12.3,
+       -27.78
+      ]
+     },
+     {
+      "frame": 439,
+      "known_at": 451,
+      "hitter_found": true,
+      "hitter_m": [
+       3.58,
+       -1.97
+      ]
+     },
+     {
+      "frame": 458,
+      "known_at": 470,
+      "hitter_found": false,
+      "hitter_m": [
+       14.02,
+       -27.09
+      ]
+     },
+     {
+      "frame": 475,
+      "known_at": 489,
+      "hitter_found": false,
+      "hitter_m": [
+       5.53,
+       23.65
+      ]
+     },
+     {
+      "frame": 494,
+      "known_at": 499,
+      "hitter_found": true,
+      "hitter_m": [
+       5.41,
+       -2.62
+      ]
+     }
+    ],
+    "bounces": [
+     {
+      "frame": 72,
+      "known_at": 82
+     },
+     {
+      "frame": 109,
+      "known_at": 119
+     },
+     {
+      "frame": 127,
+      "known_at": 137
+     },
+     {
+      "frame": 144,
+      "known_at": 154
+     },
+     {
+      "frame": 176,
+      "known_at": 186
+     },
+     {
+      "frame": 212,
+      "known_at": 222
+     },
+     {
+      "frame": 243,
+      "known_at": 253
+     },
+     {
+      "frame": 294,
+      "known_at": 304
+     },
+     {
+      "frame": 345,
+      "known_at": 355
+     },
+     {
+      "frame": 354,
+      "known_at": 364
+     },
+     {
+      "frame": 372,
+      "known_at": 382
+     },
+     {
+      "frame": 378,
+      "known_at": 388
+     },
+     {
+      "frame": 454,
+      "known_at": 464
+     },
+     {
+      "frame": 470,
+      "known_at": 480
+     },
+     {
+      "frame": 486,
+      "known_at": 496
+     }
+    ],
+    "shots": [
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 89,
+      "to_frame": 109,
+      "hit_m": [
+       4.9751152992248535,
+       0.1636417657136917
+      ],
+      "to_m": [
+       6.251592636108398,
+       16.618328094482422
+      ],
+      "hit_px": [
+       512.0230102539062,
+       225.8375244140625
+      ],
+      "to_px": [
+       616.7692307692307,
+       462.7692307692308
+      ],
+      "dist_m": 16.5,
+      "time_s": 0.8,
+      "avg_kmh": 74.3,
+      "launch_kmh": 88.1,
+      "hitter_found": true,
+      "known_at": 119
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 116,
+      "to_frame": 127,
+      "hit_m": [
+       7.517630100250244,
+       25.42265510559082
+      ],
+      "to_m": [
+       5.905648708343506,
+       6.291781425476074
+      ],
+      "hit_px": [
+       791.4954833984375,
+       697.2610473632812
+      ],
+      "to_px": [
+       590.3636363636364,
+       301.45454545454544
+      ],
+      "dist_m": 19.2,
+      "time_s": 0.44,
+      "avg_kmh": 157.1,
+      "launch_kmh": 191.8,
+      "hitter_found": true,
+      "known_at": 139
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 156,
+      "to_frame": 176,
+      "hit_m": [
+       5.31462287902832,
+       1.3088597059249878
+      ],
+      "to_m": [
+       5.762633323669434,
+       23.554885864257812
+      ],
+      "hit_px": [
+       601.2345581054688,
+       245.82972717285156
+      ],
+      "to_px": [
+       692.8571428571429,
+       639.5714285714286
+      ],
+      "dist_m": 22.25,
+      "time_s": 0.8,
+      "avg_kmh": 100.1,
+      "launch_kmh": 126.4,
+      "hitter_found": true,
+      "known_at": 186
+     },
+     {
+      "kind": "hit_bounce",
+      "hit_frame": 439,
+      "to_frame": 454,
+      "hit_m": [
+       3.5787205696105957,
+       -1.965611457824707
+      ],
+      "to_m": [
+       5.580791473388672,
+       23.64480209350586
+      ],
+      "hit_px": [
+       538.22265625,
+       192.2366943359375
+      ],
+      "to_px": [
+       685.0,
+       618.6666666666666
+      ],
+      "dist_m": 25.69,
+      "time_s": 0.6,
+      "avg_kmh": 154.1,
+      "launch_kmh": 201.9,
+      "hitter_found": true,
+      "known_at": 465
+     }
+    ],
+    "skipped_pairs": {
+     "khong_thay_nguoi_danh": 4,
+     "nay_ngoai_san": 0,
+     "nay_cung_phia": 2,
+     "vo_le_khong_tin": 6,
+     "loc_vat_ly": 0
+    },
+    "timing": {
+     "ms_per_frame": {
+      "cut": 0.22,
+      "court": 9.78,
+      "ball": 44.58,
+      "events": 1.06,
+      "yolo": 0.74,
+      "read_video": 1.69,
+      "render": 9.07
+     },
+     "ms_per_call": {
+      "court": 76.4,
+      "yolo": 21.8
+     },
+     "calls": {
+      "court": 64,
+      "yolo": 17
+     },
+     "analysis_fps": 17.7,
+     "delay_frames": 6,
+     "delay_s": 0.24,
+     "static_candidates_removed": 0,
+     "device": "cuda",
+     "fp16": true,
+     "end_to_end_fps": 14.8
+    },
+    "latency": {
+     "hien_thi_s": 0.24,
+     "cham_vot": {
+      "n": 17,
+      "median_s": 0.48,
+      "max_s": 0.64
+     },
+     "nay": {
+      "n": 15,
+      "median_s": 0.4,
+      "max_s": 0.4
+     },
+     "toc_do_sau_diem_cuoi": {
+      "n": 4,
+      "median_s": 0.42,
+      "max_s": 0.48
+     }
+    }
+   }
+  }
+ }
+}

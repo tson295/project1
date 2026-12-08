@@ -22,10 +22,19 @@ ACCENT = (255, 200, 40)          # RGB cho PIL: vàng cam
 PANEL_BG = (16, 20, 28, 215)
 
 
+def _matplotlib_font(bold: bool):
+    """Font DejaVu đi kèm matplotlib (có dấu tiếng Việt): dùng khi máy không có font hệ thống (vd. Kaggle)."""
+    try:
+        import matplotlib
+        return str(Path(matplotlib.get_data_path()) / "fonts" / "ttf" / ("DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"))
+    except ImportError:
+        return ""
+
+
 @lru_cache(maxsize=32)
 def font(size: int, bold: bool = True):
-    for p in _FONT_CANDIDATES[bold]:
-        if Path(p).exists():
+    for p in _FONT_CANDIDATES[bold] + [_matplotlib_font(bold)]:
+        if p and Path(p).exists():
             return ImageFont.truetype(p, size)
     return ImageFont.load_default(size)
 
@@ -101,11 +110,14 @@ def _minimap_base():
     y = 70
     d.ellipse([tx, y + 3, tx + 9, y + 12], fill=(255, 200, 40, 255))
     d.text((tx + 16, y), "chỗ bóng nảy", font=font(12, False), fill=(220, 225, 235, 255))
-    y += 22
+    y += 20
+    d.ellipse([tx, y + 3, tx + 9, y + 12], outline=(255, 200, 40, 255), width=1)
+    d.text((tx + 16, y), "đánh lại, chưa nảy", font=font(12, False), fill=(220, 225, 235, 255))
+    y += 20
     d.line([(tx, y + 8), (tx + 10, y + 8)], fill=(255, 200, 40, 255), width=2)
     d.text((tx + 16, y), "đường bóng", font=font(12, False), fill=(220, 225, 235, 255))
-    y += 26
-    for line in ["Quy đổi từ video ra", "mét thật nhờ các", "đường kẻ sân (homography)"]:
+    y += 24
+    for line in ["Đổi video ra mét thật", "nhờ đường kẻ sân"]:
         d.text((tx, y), line, font=font(11, False), fill=(140, 150, 165, 255))
         y += 15
     return np.array(img), m2p
@@ -133,91 +145,110 @@ def _panel_image(last: int | None, avg: int | None, best: int | None, n: int, me
 
 
 class Renderer:
+    """Vẽ frame i chỉ bằng thông tin ĐÃ BIẾT khi frame i được xuất ra (lúc frame i + delay vừa vào).
+
+    analysis: dict của OnlineAnalyzer (đang chạy, các list còn đang dài thêm) hoặc đọc lại từ file JSON.
+    Mỗi sự kiện / cú đánh có known_at = frame đầu vào lúc nó được biết; chỉ vẽ khi known_at <= i + delay,
+    nên xem trực tiếp hay xem lại đều ra hình giống nhau."""
+
+    TAG_S = 1.5        # box tốc độ hiện tối đa 1,5 s sau điểm cuối
+    RECENT_S = 2.0     # đường bóng trên sơ đồ sân sáng màu trong 2 s
+
     def __init__(self, analysis: dict, opts: Options | None = None):
         self.a = analysis
         self.opts = opts or Options()
-        self.track = [tuple(p) if p else None for p in analysis["track"]]
-        self.shots = analysis["shots"]
-        self.cut_set = set(analysis["cuts"])
-        self.court_ok = analysis["court_ok"]
-        self.bounce_pts = analysis["bounce_points"]  # {frame: [x_m, y_m]}
+        self.fps = analysis["fps"]
+        self.delay = analysis["delay_frames"]
+        self.max_flight = int(round(analysis.get("config", {}).get("max_flight_s", 3.0) * self.fps))
 
     # ------------------------------------------------------------ helpers
-    def _current_shot(self, i: int):
-        cur = None
-        for s in self.shots:
-            if s["hit_frame"] <= i:
-                cur = s
-        return cur
+    def _known(self, items, i):
+        return [e for e in items if e["known_at"] <= i + self.delay]
+
+    def _pt(self, j):
+        p = self.a["track"][j] if j < len(self.a["track"]) else None
+        return None if p is None else (float(p[0]), float(p[1]))
 
     def _segment_start(self, i: int) -> int:
-        start = 0
-        for c in self.a["cuts"]:
-            if c <= i:
-                start = c
-        return start
+        return max([c for c in self.a["cuts"] if c <= i], default=0)
 
     # ------------------------------------------------------------ layers
     def _draw_highlight(self, frame, i):
         seg0 = self._segment_start(i)
-        pts = [(j, self.track[j]) for j in range(max(seg0, i - self.opts.trail_len), i + 1)
-               if self.track[j] is not None]
+        pts = [(j, self._pt(j)) for j in range(max(seg0, i - self.opts.trail_len), i + 1)]
+        pts = [(j, p) for j, p in pts if p is not None]
         if not pts:
             return
-        glow = np.zeros_like(frame)
+        # chỉ xử lý vùng chữ nhật bao quanh vệt bóng (làm mờ cả khung hình 1280×720 tốn ~20 ms/frame)
+        H, W = frame.shape[:2]
+        xs, ys = [p[0] for _, p in pts], [p[1] for _, p in pts]
+        x0, y0 = max(0, int(min(xs)) - 40), max(0, int(min(ys)) - 40)
+        x1, y1 = min(W, int(max(xs)) + 41), min(H, int(max(ys)) + 41)
+        if x0 >= x1 or y0 >= y1:
+            return
+        roi = frame[y0:y1, x0:x1]
+        glow = np.zeros_like(roi)
         n = len(pts)
         for k in range(1, n):
             (_, p0), (_, p1) = pts[k - 1], pts[k]
             t = k / n
             thick = max(1, int(2 + 10 * t))
             col = tuple(int(c * (0.35 + 0.65 * t)) for c in TRAIL_COLOR)
-            cv2.line(glow, (int(p0[0]), int(p0[1])), (int(p1[0]), int(p1[1])), col, thick, cv2.LINE_AA)
+            cv2.line(glow, (int(p0[0]) - x0, int(p0[1]) - y0), (int(p1[0]) - x0, int(p1[1]) - y0), col, thick,
+                     cv2.LINE_AA)
         j_last, p = pts[-1]
         if j_last == i:  # bóng đang thấy ở frame này -> vòng sáng
-            c = (int(p[0]), int(p[1]))
+            c = (int(p[0]) - x0, int(p[1]) - y0)
             cv2.circle(glow, c, 16, GLOW_COLOR, -1, cv2.LINE_AA)
         blurred = cv2.GaussianBlur(glow, (0, 0), 7)
-        cv2.add(frame, blurred, dst=frame)
-        cv2.add(frame, (glow * 0.6).astype(np.uint8), dst=frame)
+        cv2.add(roi, blurred, dst=roi)
+        cv2.add(roi, cv2.convertScaleAbs(glow, alpha=0.6), dst=roi)
         if j_last == i:
-            cv2.circle(frame, c, 11, (255, 255, 255), 2, cv2.LINE_AA)
+            cv2.circle(roi, c, 11, (255, 255, 255), 2, cv2.LINE_AA)
 
     def _draw_bounce_marks(self, frame, i, court_img):
         if court_img is None:
             return
-        for f_str, pm in self.bounce_pts.items():
-            age = i - int(f_str)
-            if 0 <= age < 25:
+        for e in self._known(self.a["bounces"], i):
+            age, pm = i - e["frame"], self.a["bounce_points"].get(str(e["frame"]))
+            if pm is not None and 0 <= age < 25:
                 c = court_img(pm)
                 r = int(8 + age * 1.2)
                 a = 1 - age / 25
                 col = tuple(int(255 * a) for _ in range(3))
                 cv2.ellipse(frame, c, (r, max(3, r // 3)), 0, 0, 360, col, 2, cv2.LINE_AA)
 
-    def _draw_tag(self, frame, i, shot):
-        if shot is None or not (shot["bounce_frame"] <= i < shot["end_frame"] + 10):
+    def _draw_tag(self, frame, i, shots, hits):
+        """Box tốc độ bay theo bóng: từ lúc tính xong tới cú đánh kế tiếp (hoặc tối đa TAG_S giây)."""
+        s = shots[-1] if shots else None
+        if s is None:
             return
-        p = self.track[i]
-        if p is None:
+        end = s["to_frame"] + int(self.TAG_S * self.fps)
+        nxt = [h["frame"] for h in hits if h["frame"] > s["to_frame"]]
+        if nxt:
+            end = min(end, nxt[0] + 10)
+        p = self._pt(i)
+        if not (s["to_frame"] <= i < end) or p is None:
             return
-        img = _tag_image(int(round(shot["launch_kmh"])))
+        img = _tag_image(int(round(s["launch_kmh"])))
         h, w = img.shape[:2]
         _blend_rgba(frame, img, int(p[0] - w / 2), int(p[1] - h - 18))
 
-    def _draw_panel(self, frame, i, shot):
-        done = [s for s in self.shots if s["bounce_frame"] <= i]
-        last = done[-1] if done else None
-        measuring = shot is not None and i < shot["bounce_frame"]
+    def _draw_panel(self, frame, i, shots, hits):
+        last = shots[-1] if shots else None
+        open_hits = [h["frame"] for h in hits if h["frame"] <= i]
+        measuring = bool(open_hits) and i - open_hits[-1] <= self.max_flight and \
+            not any(s["hit_frame"] == open_hits[-1] for s in shots)
         img = _panel_image(
             int(round(last["launch_kmh"])) if last else None,
             int(round(last["avg_kmh"])) if last else None,
-            int(round(max(s["launch_kmh"] for s in done))) if done else None,
-            len(done), measuring,
+            int(round(max(s["launch_kmh"] for s in shots))) if shots else None,
+            len(shots), measuring,
         )
         H, W = frame.shape[:2]
         _blend_rgba(frame, img, W - img.shape[1] - 24, H - img.shape[0] - 24)
 
-    def _draw_minimap(self, frame, i):
+    def _draw_minimap(self, frame, i, shots):
         base, m2p_local = _minimap_base()
         H, W = frame.shape[:2]
         x0 = W - base.shape[1] - 24
@@ -228,36 +259,37 @@ class Renderer:
             px, py = m2p_local(pm)
             return int(x0 + px), int(y0 + py)
 
-        for s in self.shots:
-            if s["bounce_frame"] > i:
-                continue
-            recent = i < s["end_frame"] + 30
+        for k, s in enumerate(shots):
+            recent = k == len(shots) - 1 and i < s["to_frame"] + self.RECENT_S * self.fps
             col = (40, 200, 255) if recent else (130, 130, 130)
-            cv2.line(frame, m2p(s["hit_m"]), m2p(s["bounce_m"]), col, 2 if recent else 1, cv2.LINE_AA)
-            cv2.circle(frame, m2p(s["bounce_m"]), 5 if recent else 3, col, -1, cv2.LINE_AA)
+            cv2.line(frame, m2p(s["hit_m"]), m2p(s["to_m"]), col, 2 if recent else 1, cv2.LINE_AA)
+            if s["kind"] == "hit_bounce":   # chấm đặc = chỗ nảy; vòng rỗng = người kia đánh lại khi bóng chưa nảy
+                cv2.circle(frame, m2p(s["to_m"]), 5 if recent else 3, col, -1, cv2.LINE_AA)
+            else:
+                cv2.circle(frame, m2p(s["to_m"]), 5 if recent else 3, col, 1, cv2.LINE_AA)
 
     # ------------------------------------------------------------ main
     def draw(self, frame: np.ndarray, i: int) -> np.ndarray:
         out = frame.copy()
-        ok = self.court_ok[i] if i < len(self.court_ok) else False
-        if not ok:  # không phải góc quay chính (replay, cận cảnh) -> không vẽ gì
+        refs = self.a["court_ref"]
+        ref = refs[i] if i < len(refs) else -1
+        if ref < 0:  # không phải góc quay chính (replay, cận cảnh) hoặc chưa thấy sân -> không vẽ gì
             return out
-        shot = self._current_shot(i)
-        H = self.a["homographies"].get(str(self.a["court_ref"][i]))
-        court_img = None
-        if H is not None:
-            Minv = np.linalg.inv(np.array(H))
+        shots = [s for s in self._known(self.a["shots"], i) if s["to_frame"] <= i]
+        hits = self._known(self.a["hits"], i)
+        Minv = np.linalg.inv(np.array(self.a["homographies"][str(ref)]))
 
-            def court_img(pm):
-                q = cv2.perspectiveTransform(np.float32([[pm]]), Minv)[0, 0]
-                return int(q[0]), int(q[1])
+        def court_img(pm):
+            q = cv2.perspectiveTransform(np.float32([[pm]]), Minv)[0, 0]
+            return int(q[0]), int(q[1])
+
         if self.opts.highlight:
             self._draw_bounce_marks(out, i, court_img)
             self._draw_highlight(out, i)
         if self.opts.tag:
-            self._draw_tag(out, i, shot)
+            self._draw_tag(out, i, shots, hits)
         if self.opts.minimap:
-            self._draw_minimap(out, i)
+            self._draw_minimap(out, i, shots)
         if self.opts.panel:
-            self._draw_panel(out, i, shot)
+            self._draw_panel(out, i, shots, hits)
         return out

@@ -1,0 +1,91 @@
+{
+  "n_clips": 30,
+  "n_frames": 5675,
+  "n_visible": 5472,
+  "models": {
+    "wasb_online": {
+      "fps": 61.5,
+      "missing_frames": 0,
+      "tau4": {
+        "tau": 4,
+        "tp": 4860,
+        "fp1": 228,
+        "fp2": 13,
+        "fn": 384,
+        "tn": 190,
+        "precision": 95.3,
+        "recall": 92.7,
+        "f1": 94.0,
+        "accuracy": 89.0
+      },
+      "tau10": {
+        "tau": 10,
+        "tp": 5047,
+        "fp1": 41,
+        "fp2": 13,
+        "fn": 384,
+        "tn": 190,
+        "precision": 98.9,
+        "recall": 92.9,
+        "f1": 95.8,
+        "accuracy": 92.3
+      }
+    },
+    "wasb_online_fp32": {
+      "fps": 43.8,
+      "missing_frames": 0,
+      "tau4": {
+        "tau": 4,
+        "tp": 4860,
+        "fp1": 228,
+        "fp2": 13,
+        "fn": 384,
+        "tn": 190,
+        "precision": 95.3,
+        "recall": 92.7,
+        "f1": 94.0,
+        "accuracy": 89.0
+      },
+      "tau10": {
+        "tau": 10,
+        "tp": 5047,
+        "fp1": 41,
+        "fp2": 13,
+        "fn": 384,
+        "tn": 190,
+        "precision": 98.9,
+        "recall": 92.9,
+        "f1": 95.8,
+        "accuracy": 92.3
+      }
+    },
+    "v1": {
+      "fps": 18.5,
+      "missing_frames": 0,
+      "tau4": {
+        "tau": 4,
+        "tp": 5164,
+        "fp1": 47,
+        "fp2": 4,
+        "fn": 261,
+        "tn": 199,
+        "precision": 99.0,
+        "recall": 95.2,
+        "f1": 97.1,
+        "accuracy": 94.5
+      },
+      "tau10": {
+        "tau": 10,
+        "tp": 5207,
+        "fp1": 4,
+        "fp2": 4,
+        "fn": 261,
+        "tn": 199,
+        "precision": 99.8,
+        "recall": 95.2,
+        "f1": 97.5,
+        "accuracy": 95.3
+      }
+    }
+  }
+}
